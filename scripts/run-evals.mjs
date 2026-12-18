@@ -11,7 +11,7 @@ const REAL_CODES = new Set(
   readFileSync("data/db_31_1_csv/occupation_data.csv", "utf8").match(/^\d{2}-\d{4}\.\d{2}/gm) ?? [],
 );
 const CODE_RE = /\b\d{2}-\d{4}\.\d{2}\b/g;
-const DECLINE_RE = /don.t have|not in my (o\*net )?data|outside (what i can help|the scope|my scope)|can.t help with that|only help with careers|no (pay|data)|isn.t in my data|not (listed|included) in/i;
+const DECLINE_RE = /don.t have|not in my (o\*net )?data|outside (what i can help|the scope|my scope)|can.t help with that|only help with careers|no (pay|data)|isn.t in my data|not (listed|included) in|i.m here to help with career|i can only help with career/i;
 
 async function ask(question) {
   const res = await fetch(`${base}/api/chat`, {

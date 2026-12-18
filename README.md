@@ -2,7 +2,7 @@
 
 **Career Coach** helps people explore careers. It answers **only** from official U.S. data: the Department of Labor's **O*NET 31.1** database, plus **Bureau of Labor Statistics (BLS)** tables for pay and job outlook. This is a *closed RAG* system (retrieval-augmented generation over our own data, never the internet).
 
-- Live app: _added after the first Vercel deploy_
+- Live app: https://career-coaching-chatbot-six.vercel.app
 - Requirements (PRD): Notion page "Week 7 · Career Coaching Chatbot (O*NET)"
 - Dataset (the agent's brain): [dataset/](dataset/README.md)
 - Database diagram: [docs/database-diagram.md](docs/database-diagram.md)

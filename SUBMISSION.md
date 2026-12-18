@@ -5,7 +5,7 @@ Barbara Duchnowska · AI Development Residency (Premium)
 ## Links
 
 - GitHub repository: https://github.com/barbsduch/ai-development-residency-week-7-career-coaching-chatbot
-- Hosted Vercel app: _to add_
+- Hosted Vercel app: https://career-coaching-chatbot-six.vercel.app
 
 ## Documents
 
