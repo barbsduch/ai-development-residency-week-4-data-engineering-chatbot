@@ -21,9 +21,9 @@ type Message = { role: "user" | "assistant"; content: string; sources?: Source[]
 
 const STARTERS = [
   "I love working with animals and being outdoors. What careers fit me?",
-  "What does a registered nurse do, and what training is needed?",
-  "Compare software developers and web developers.",
-  "Which careers are related to graphic designers?",
+  "What does a registered nurse do, what training is needed, and what is the pay?",
+  "Creative careers that need little training and pay over $50,000",
+  "Which careers are like graphic designers?",
 ];
 
 export function Chat() {
@@ -31,6 +31,7 @@ export function Chat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [steps, setSteps] = useState<string[]>([]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -45,6 +46,7 @@ export function Chat() {
     setMessages(next);
     setInput("");
     setError(null);
+    setSteps([]);
     setLoading(true);
     try {
       const res = await fetch("/api/chat", {
@@ -52,9 +54,33 @@ export function Chat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      setMessages([...next, { role: "assistant", content: data.reply, sources: data.sources }]);
+      if (!res.ok || !res.body) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Something went wrong.");
+      }
+      // Read progress lines as they arrive, then the final answer.
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finished = false;
+      while (!finished) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = JSON.parse(line);
+          if (event.type === "status") setSteps((s) => [...s, event.text]);
+          if (event.type === "error") throw new Error(event.error);
+          if (event.type === "answer") {
+            setMessages([...next, { role: "assistant", content: event.reply, sources: event.sources }]);
+            finished = true;
+          }
+        }
+      }
+      if (!finished) throw new Error("The answer was cut off. Please try again.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -84,7 +110,7 @@ export function Chat() {
             <Typography component="h1" variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
               Career Coach
             </Typography>
-            <Typography variant="body2">Answers only from the O*NET career database</Typography>
+            <Typography variant="body2">Answers only from official U.S. career data (O*NET + BLS)</Typography>
           </Box>
           {messages.length > 0 && (
             <Button
@@ -108,8 +134,9 @@ export function Chat() {
               Explore careers that fit you
             </Typography>
             <Typography sx={{ mb: 2 }}>
-              Ask about jobs, the skills and training they need, and careers that are close to each other. I only use the
-              U.S. Department of Labor&apos;s O*NET data, so if it is not in O*NET, I will tell you.
+              Tell me what you enjoy, or ask about any job: what it involves, the skills and training it needs, pay and
+              outlook, and careers like it. I only use official U.S. data (O*NET and the Bureau of Labor Statistics), so if
+              it is not in my data, I will tell you.
             </Typography>
             <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>
               Try one of these
@@ -155,7 +182,7 @@ export function Chat() {
                 {m.sources && m.sources.length > 0 && (
                   <Box sx={{ mt: 1.5 }}>
                     <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                      Sources (O*NET OnLine):
+                      O*NET careers used (opens O*NET OnLine):
                     </Typography>
                     <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 0.75, mt: 0.5 }}>
                       {m.sources.map((s) => (
@@ -179,10 +206,21 @@ export function Chat() {
         </Stack>
 
         {loading && (
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 2 }} role="status">
-            <CircularProgress size={20} aria-hidden />
-            <Typography>Looking it up in O*NET...</Typography>
-          </Stack>
+          <Box sx={{ mt: 2 }} role="status" aria-live="polite">
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+              <CircularProgress size={20} aria-hidden />
+              <Typography sx={{ fontWeight: 600 }}>{steps[steps.length - 1] ?? "Starting"}...</Typography>
+            </Stack>
+            {steps.length > 1 && (
+              <Box component="ul" sx={{ m: 0, mt: 0.5, pl: 4.5, color: "text.secondary" }}>
+                {steps.slice(0, -1).map((s, i) => (
+                  <Typography component="li" variant="body2" key={i}>
+                    {s} ✓
+                  </Typography>
+                ))}
+              </Box>
+            )}
+          </Box>
         )}
         {error && (
           <Alert severity="error" sx={{ mt: 2 }}>
@@ -219,7 +257,11 @@ export function Chat() {
       <Box component="footer">
         <Container maxWidth="md" sx={{ pb: 2 }}>
           <Typography variant="caption" component="p" sx={{ color: "text.secondary" }}>
-            This site includes information from the{" "}
+            Pay and job outlook come from the{" "}
+            <Link href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">
+              U.S. Bureau of Labor Statistics
+            </Link>{" "}
+            (May 2025 wages, 2025-35 projections). This site includes information from the{" "}
             <Link href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener noreferrer">
               O*NET 31.1 Database
             </Link>{" "}

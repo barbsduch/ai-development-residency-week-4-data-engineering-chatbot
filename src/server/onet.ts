@@ -1,4 +1,5 @@
-// Retrieval: the only place the chatbot gets facts from. Reads the O*NET tables in Supabase.
+// Retrieval service: the only place the chatbot gets facts from.
+// Reads the O*NET tables and the BLS pay and outlook tables in Supabase.
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
@@ -16,6 +17,8 @@ function db(): SupabaseClient {
 const CODE_RE = /^\d{2}-\d{4}\.\d{2}$/;
 export const isCareerCode = (code: unknown): code is string => typeof code === "string" && CODE_RE.test(code);
 export const onetLink = (code: string) => `https://www.onetonline.org/link/summary/${code}`;
+const socCode = (code: string) => code.slice(0, 7);
+const RIASEC = ["realistic", "investigative", "artistic", "social", "enterprising", "conventional"] as const;
 
 type Row = Record<string, unknown>;
 
@@ -28,7 +31,13 @@ async function rows<T = Row>(query: PromiseLike<{ data: unknown; error: { messag
 export async function searchCareers(query: string, limit = 8) {
   const q = query.trim().slice(0, 200);
   if (!q) return { query: q, results: [] };
-  const data = await rows<{ onetsoc_code: string; title: string; description: string }>(
+  const data = await rows<{
+    onetsoc_code: string;
+    title: string;
+    description: string;
+    job_zone: number | null;
+    median_annual_wage: number | null;
+  }>(
     db().rpc("search_careers", { query: q, match_count: Math.min(Math.max(limit, 1), 12) }),
   );
   return {
@@ -37,6 +46,8 @@ export async function searchCareers(query: string, limit = 8) {
       code: r.onetsoc_code,
       title: r.title,
       summary: r.description.length > 220 ? r.description.slice(0, 220) + "..." : r.description,
+      job_zone: r.job_zone,
+      median_annual_wage_usd: r.median_annual_wage,
     })),
   };
 }
@@ -63,7 +74,7 @@ export async function getCareer(code: string) {
   );
   if (!occ) return { error: `No career with code ${code} in O*NET.` };
 
-  const [zone, education, tasks, essential, transferable, knowledge, abilities, tech, interests, related] =
+  const [zone, education, tasks, essential, transferable, knowledge, abilities, tech, interests, related, pay, outlook, experience] =
     await Promise.all([
       rows<{ job_zone: number; job_zone_reference: Row | Row[] | null }>(
         d
@@ -114,6 +125,34 @@ export async function getCareer(code: string) {
           .order("index")
           .limit(6),
       ),
+      rows<Row>(
+        d
+          .from("bls_wages")
+          .select(
+            "occupation_title, annual_wage_10th_percentile, annual_wage_25th_percentile, annual_median_wage, annual_wage_75th_percentile, annual_wage_90th_percentile, hourly_median_wage, wage_note",
+          )
+          .eq("soc_code", socCode(code))
+          .limit(1),
+      ),
+      rows<Row>(
+        d
+          .from("bls_projections")
+          .select(
+            "occupation_title, employment_2025_thousands, employment_2035_thousands, employment_change_percent, annual_openings_thousands, typical_education_for_entry, work_experience_needed, on_the_job_training",
+          )
+          .eq("soc_code", socCode(code))
+          .limit(1),
+      ),
+      rows<{ element_name: string; category: number; data_value: number }>(
+        d
+          .from("training_and_experience")
+          .select("element_name, category, data_value")
+          .eq("onetsoc_code", code)
+          .eq("scale_id", "RW")
+          .gt("data_value", 0)
+          .order("data_value", { ascending: false })
+          .limit(2),
+      ),
     ]);
 
   const educationLabels = education.length
@@ -130,6 +169,21 @@ export async function getCareer(code: string) {
     : [];
   const label = (c: number) => educationLabels.find((l) => l.category === c)?.category_description ?? `Category ${c}`;
 
+  const experienceLabels = experience.length
+    ? await rows<{ category: number; category_description: string }>(
+        d
+          .from("training_and_experience_categories")
+          .select("category, category_description")
+          .eq("scale_id", "RW")
+          .in(
+            "category",
+            experience.map((e) => e.category),
+          ),
+      )
+    : [];
+  const expLabel = (c: number) =>
+    experienceLabels.find((l) => l.category === c)?.category_description ?? `Category ${c}`;
+
   return {
     code,
     title: occ.title,
@@ -142,6 +196,16 @@ export async function getCareer(code: string) {
         }
       : "No job zone data",
     education_required_by_workers: education.map((e) => `${label(e.category)}: ${e.data_value}% of workers`),
+    related_work_experience_by_workers: experience.map((e) => `${expLabel(e.category)}: ${e.data_value}% of workers`),
+    pay_bls_may_2025: pay[0]
+      ? { source: "U.S. Bureau of Labor Statistics, OEWS May 2025, national, USD", ...pay[0] }
+      : "No BLS pay data for this career",
+    outlook_bls_2025_35: outlook[0]
+      ? {
+          source: "U.S. Bureau of Labor Statistics, Employment Projections 2025-35 (employment in thousands)",
+          ...outlook[0],
+        }
+      : "No BLS outlook data for this career",
     main_tasks: tasks.map((t) => t.task),
     essential_skills: essential,
     transferable_skills: transferable,
@@ -166,5 +230,32 @@ export async function getRelatedCareers(code: string) {
   return {
     code,
     related: data.map((r) => ({ code: r.related_onetsoc_code, title: r.related_title, tier: r.relatedness_tier })),
+  };
+}
+
+export async function filterCareers(opts: {
+  max_job_zone?: number;
+  min_annual_wage?: number;
+  min_growth_percent?: number;
+  interests?: string[];
+  limit?: number;
+}) {
+  const interests = (opts.interests ?? [])
+    .map((i) => String(i).toLowerCase().trim())
+    .filter((i): i is (typeof RIASEC)[number] => (RIASEC as readonly string[]).includes(i));
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const data = await rows<Row>(
+    db().rpc("filter_careers", {
+      max_job_zone: num(opts.max_job_zone),
+      min_annual_wage: num(opts.min_annual_wage),
+      min_growth_percent: num(opts.min_growth_percent),
+      interests: interests.length ? interests : null,
+      match_count: Math.min(Math.max(num(opts.limit) ?? 10, 1), 15),
+    }),
+  );
+  return {
+    filters_used: { ...opts, interests },
+    note: "Pay: BLS OEWS May 2025 median, USD. Growth: BLS projections 2025-35, percent. Interest score: O*NET 1-7.",
+    results: data.map((r) => ({ ...r, code: r.onetsoc_code, onetsoc_code: undefined })),
   };
 }
