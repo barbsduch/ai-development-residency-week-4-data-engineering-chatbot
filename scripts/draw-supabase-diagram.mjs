@@ -33,17 +33,16 @@ const COLORS = { occupation_data: "#4f7cff", content_model_reference: "#2fb380",
 const pkSet = new Set(pks.map((p) => `${p.table_name}.${p.column_name}`));
 const fkSet = new Set(fks.map((f) => `${f.child}.${f.col}`));
 const colsOf = (t) => cols.filter((c) => c.table_name === t);
-// Show keys, plus every column for small tables; summarise the rest.
+// Show every column, keys first.
 const shown = (t) => {
   const all = colsOf(t);
   const keys = all.filter((c) => pkSet.has(`${t}.${c.column_name}`) || fkSet.has(`${t}.${c.column_name}`) || c.column_name === "soc_code");
   const rest = all.filter((c) => !keys.includes(c));
-  const extra = HUBS.includes(t) || t === "career_search" ? rest.slice(0, 6) : rest.slice(0, 2);
-  return { list: [...keys, ...extra], more: all.length - keys.length - extra.length };
+  return { list: [...keys, ...rest], more: 0 };
 };
 
-const W = 250, ROW = 15, HEAD = 34, GAP_X = 30, GAP_Y = 40;
-const longName = (t) => t.length > 22;
+const W = 290, ROW = 15, HEAD = 34, GAP_X = 30, GAP_Y = 40;
+const longName = (t) => t.length > 26;
 const boxH = (t) => { const s = shown(t); return HEAD + (longName(t) ? ROW : 0) + s.list.length * ROW + (s.more > 0 ? ROW : 0) + 8; };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const pos = {};
@@ -95,8 +94,8 @@ for (const t of tables) {
   s.list.forEach((c, i) => {
     const key = pkSet.has(`${t.name}.${c.column_name}`) ? "🔑 " : fkSet.has(`${t.name}.${c.column_name}`) ? "↗ " : "  ";
     const cy = p.y + HEAD + 8 + off + i * ROW;
-    const name = c.column_name.length > 27 ? c.column_name.slice(0, 26) + "…" : c.column_name;
-    out.push(`<text x="${p.x + 10}" y="${cy}" fill="#dde" font-size="10.5">${key}${esc(name)}</text>`);
+    const name = c.column_name;
+    out.push(`<text x="${p.x + 10}" y="${cy}" fill="#dde" font-size="${c.column_name.length > 30 ? 9.5 : 10.5}">${key}${esc(name)}</text>`);
     out.push(`<text x="${p.x + W - 10}" y="${cy}" fill="#778" font-size="9.5" text-anchor="end">${esc(c.data_type.replace("timestamp with time zone", "timestamptz"))}</text>`);
   });
   if (s.more > 0) out.push(`<text x="${p.x + 10}" y="${p.y + HEAD + 8 + off + s.list.length * ROW}" fill="#778" font-size="10" font-style="italic">+ ${s.more} more columns</text>`);
