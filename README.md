@@ -1,63 +1,95 @@
-# AI Development Residency · Week 4 · Data Engineering Chatbot
+# AI Development Residency · Week 7 · Career Coaching Chatbot
 
-**Career Coach**: a chatbot that helps people explore careers. It answers **only** from the U.S. Department of Labor's **O*NET 31.1** database. This is a *closed RAG* system (retrieval-augmented generation over our own data, never the internet).
+**Career Coach** helps people explore careers. It answers **only** from official U.S. data: the Department of Labor's **O*NET 31.1** database, plus **Bureau of Labor Statistics (BLS)** tables for pay and job outlook. This is a *closed RAG* system (retrieval-augmented generation over our own data, never the internet).
 
 - Live app: _added after the first Vercel deploy_
-- PRD (requirements): Notion page "Week 4 · Career Coach Chatbot (O*NET)"
+- Requirements (PRD): Notion page "Week 7 · Career Coaching Chatbot (O*NET)"
+- Dataset (the agent's brain): [dataset/](dataset/README.md)
 - Database diagram: [docs/database-diagram.md](docs/database-diagram.md)
+- AI evals: [evals/](evals/cases.json)
 - Build log (plain-language steps): [docs/build-log.md](docs/build-log.md)
 - Submission: [SUBMISSION.md](SUBMISSION.md)
+
+## What it does
+
+- Finds careers from what you enjoy, a job title or a skill.
+- Explains a career: tasks, skills, knowledge, education, experience, pay and outlook.
+- Cites every O*NET career it used, with links to O*NET OnLine.
+- Coaches: asks a clarifying question when a request is vague and suggests related careers.
+- Filters by preparation level (education), pay and growth, and matches interests to careers.
+- Says "I don't have that in my O*NET data" when the data doesn't cover the question, and politely declines off-topic questions.
+- Shows its progress while it works ("Searching O*NET for...", "Reading details for...").
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  U[Person types a question] --> API[/api/chat on Vercel, server only/]
-  API --> AI[AI model via OpenRouter]
-  AI -- calls a tool --> T[search_careers · get_career · get_related_careers]
-  T --> DB[(Supabase: 47 O*NET tables)]
-  DB --> T --> AI
-  AI -- answer from tool results only --> U
+  U[Person types a question] --> API[/api/chat: server only/]
+  API --> AG[AI service: Career Coach agent]
+  AG <--> OR[AI model via OpenRouter]
+  AG -- tool calls --> RS[Retrieval service]
+  RS --> DB[(Supabase: 47 O*NET tables + 2 BLS tables)]
+  API -- progress steps, then the answer --> U
 ```
 
-1. The question goes to a server route. The browser never sees any keys.
-2. The AI agent (Career Coach) can't answer from memory. It must call tools that read O*NET in Supabase.
-3. It answers only from what the tools return, names the O*NET careers it used, and says "I don't have that in my O*NET data" when nothing is found.
-4. The app shows the careers it used as links to O*NET OnLine.
+| Layer | File | Job |
+| --- | --- | --- |
+| Chat page | `src/components/Chat.tsx` | MUI chat, starter questions, progress steps, source links |
+| API route | `src/app/api/chat/route.ts` | Checks the input, streams progress and the answer |
+| AI service | `src/server/agent.ts` | Rules for the AI, the 4 tools, the tool loop. Holds the OpenRouter key |
+| Retrieval service | `src/server/onet.ts` | Reads Supabase with the publishable key |
 
-## Stack
+Tools the AI may call: `search_careers`, `get_career`, `get_related_careers`, `filter_careers`.
 
-Next.js 15 + TypeScript · MUI (Material UI) · Supabase (Postgres) · OpenRouter · Vercel · GitHub.
+## Set up and run
+
+You need Node.js 20+, a Supabase project and an OpenRouter key.
+
+1. Install:
+   ```bash
+   npm install
+   ```
+2. Settings: copy `.env.example` to `.env.local` and fill in the values (Supabase URL and publishable key, OpenRouter key, database connection string).
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Load the data into Supabase (one time, about 2 to 5 minutes):
+   ```bash
+   npm run data:download && npm run data:import
+   ```
+4. Run the app:
+   ```bash
+   npm run dev
+   ```
+   Open http://localhost:3000.
+5. Run the AI evals (with the app running):
+   ```bash
+   npm run eval
+   ```
+
+On Vercel, add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `OPENROUTER_API_KEY` (and optionally `OPENROUTER_MODEL`) under Settings → Environment Variables. `DATABASE_URL` is only needed on your own computer for the import.
 
 ## Data engineering
 
-| Step | Command | What it does |
-| --- | --- | --- |
-| 1 | `npm run data:download` | Downloads the O*NET 31.1 CSV files (16 MB zip) into `data/` (not committed). |
-| 2 | `npm run data:schema` | Reads all 47 CSV files, works out column types and keys, writes `supabase/migrations/0001_onet_tables.sql`. |
-| 3 | `npm run data:import` | Creates the tables in Supabase and loads all 1.1 million rows with Postgres COPY, then builds the search index. Safe to run again. |
-| 4 | `npm run data:diagram` | Redraws `docs/database-diagram.md` from the schema. |
+| Command | What it does |
+| --- | --- |
+| `npm run data:download` | Unpacks `dataset/onet-31.1-csv.zip` into `data/` (not committed). |
+| `npm run data:bls` | Turns the 2 BLS spreadsheets into clean CSV files. |
+| `npm run data:schema` | Reads all 49 CSV files, works out types and keys, writes `supabase/migrations/0001_onet_tables.sql`. |
+| `npm run data:import` | Creates the tables in Supabase, loads about 1.1 million rows with Postgres COPY, builds `career_search`. Safe to run again. |
+| `npm run data:diagram` | Redraws `docs/database-diagram.md` from the schema. |
 
-Design choices:
-- **All 47 tables** are loaded, with their real links (62 foreign keys) to `occupation_data`, `content_model_reference`, `scales_reference` and `job_zone_reference`.
-- The job title repeated on every row of child tables is kept only once, in `occupation_data`.
-- `career_search` joins each career's title, other job titles and tasks into one weighted full-text search document (GIN index). `search_careers()` matches any of the words and ranks title matches first.
+- All 47 O*NET tables are loaded, with 62 foreign keys (links between tables).
+- `career_search` has one row per career: titles, tasks, job zone, BLS pay and outlook, interest scores, and a weighted full-text search index.
 - Row-level security is on for every table: anyone can read, nobody can write through the app.
-
-## Run it on your computer
-
-```bash
-npm install
-cp .env.example .env.local   # then fill in the values
-npm run dev
-```
 
 ## Security
 
-- The app uses only the Supabase **publishable** key. Never the secret or service_role key.
-- The OpenRouter key lives only in `.env.local` and Vercel environment variables. Never in code.
+- The AI call runs only on the server. The OpenRouter key never reaches the browser.
+- The app reads Supabase with the publishable key only, never the secret or service_role key.
 - `.env*` files are ignored by git (only `.env.example` is committed).
+- Questions are capped at 1,500 characters, and each answer at 6 rounds of tool calls.
 
 ## Credits
 
-This app includes information from the [O*NET 31.1 Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. O*NET® is a trademark of USDOL/ETA. This app has modified some of this information. USDOL/ETA has not approved, endorsed or tested these modifications.
+This app includes information from the [O*NET 31.1 Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. O*NET® is a trademark of USDOL/ETA. This app has modified some of this information. USDOL/ETA has not approved, endorsed or tested these modifications. Pay and outlook data: U.S. Bureau of Labor Statistics, [OEWS May 2025](https://www.bls.gov/oes/) and [Employment Projections 2025-35](https://www.bls.gov/emp/).

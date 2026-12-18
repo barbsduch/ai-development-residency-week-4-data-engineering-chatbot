@@ -6,7 +6,7 @@ Plain facts about each step, in order. Newest at the bottom.
 
 ## 1. Read the brief and chose the direction (18 Dec 2026)
 
-- **What:** Read the Week 4 brief. Barbara chose the O*NET career chatbot.
+- **What:** Read the brief (then labelled Week 4; an old version, see step 15). Barbara chose the O*NET career chatbot.
 - **Why:** The brief says Premium builds the same thing as Standard: a career chatbot on O*NET data.
 - **How it works:** The chatbot must use a "closed RAG" system. The app first looks up facts in our own database, then the AI writes the answer from those facts only.
 - **New words:** RAG (retrieval-augmented generation: look things up first, then write the answer) · closed (no internet, only our own data) · O*NET (free US Department of Labor database about jobs).
@@ -18,7 +18,7 @@ Plain facts about each step, in order. Newest at the bottom.
 - **Why:** The brief asks for it, and the PRD decides what we build.
 - **How it works:** Each section is a toggle heading. It lists the goals, what is in and out of scope, and the tools, data, AI design and security rules.
 - **New words:** PRD (product requirements document) · scope (what we will and won't build).
-- **Where it lives:** Notion: [Week 4 · Career Coach Chatbot (O*NET)](https://app.notion.com/p/43a2851d587281198453cc59f684e5de), under 08 · Course Deliverables.
+- **Where it lives:** Notion: [Week 7 · Career Coaching Chatbot (O*NET)](https://app.notion.com/p/43a2851d587281198453cc59f684e5de), under 08 · Course Deliverables.
 
 ## 3. Added the Kanban ticket
 
@@ -30,11 +30,11 @@ Plain facts about each step, in order. Newest at the bottom.
 
 ## 4. Created the GitHub repo
 
-- **What:** A new public repo with the long name from the brief.
+- **What:** A new public repo with the long name from the brief. Renamed later for Week 7 (see step 15).
 - **Why:** The brief asks for a new repo, separate from Dance Tonight.
 - **How it works:** The `main` branch holds only a README. All the work goes on a branch called `feat/onet-chatbot` and comes back to `main` through a pull request that Barbara merges.
 - **New words:** repo (repository: the project's online folder with full history) · branch (a working copy) · pull request (a request to add a branch's changes to `main`).
-- **Where it lives:** [github.com/barbsduch/ai-development-residency-week-4-data-engineering-chatbot](https://github.com/barbsduch/ai-development-residency-week-4-data-engineering-chatbot).
+- **Where it lives:** [github.com/barbsduch/ai-development-residency-week-7-career-coaching-chatbot](https://github.com/barbsduch/ai-development-residency-week-7-career-coaching-chatbot).
 
 ## 5. Downloaded the O*NET data
 
@@ -116,6 +116,78 @@ Plain facts about each step, in order. Newest at the bottom.
 - **New words:** ADR (architecture decision record: one short note per technical decision) · Mermaid (text that GitHub draws as a diagram).
 - **Where it lives:** `README.md` · `docs/adr/` · `docs/database-diagram.md` · `SUBMISSION.md`.
 
+## 15. Switched to the Week 7 brief
+
+- **What:** Moved the project from Week 4 to Week 7 and renamed the repo to "ai-development-residency-week-7-career-coaching-chatbot".
+- **Why:** Barbara found the up-to-date curriculum: the chatbot is the Week 7 challenge, with extra requirements.
+- **How it works:** GitHub keeps a redirect, so old links still work. The PRD, ticket and docs now say Week 7. New requirements: pay and outlook, cite careers, coach-like questions, progress while working, a dataset folder, AI evals.
+- **New words:** redirect (an old address that sends you on to the new one).
+- **Where it lives:** [github.com/barbsduch/ai-development-residency-week-7-career-coaching-chatbot](https://github.com/barbsduch/ai-development-residency-week-7-career-coaching-chatbot).
+
+## 16. Added pay and job outlook from BLS
+
+- **What:** Added 2 official U.S. Bureau of Labor Statistics (BLS) files: pay (May 2025) and job outlook (2025-35).
+- **Why:** The brief asks for wage and outlook, and the O*NET download has neither. O*NET OnLine shows these same BLS figures. Barbara chose this option.
+- **How it works:** The BLS website blocks download scripts, so the 2 spreadsheets were downloaded in Chrome. A script turns them into clean CSV files, and they load as 2 more tables. They join to O*NET careers by the first 7 characters of the career code: 956 of 1,016 careers have pay and 962 have outlook.
+- **New words:** BLS (Bureau of Labor Statistics: the U.S. agency for job statistics) · median (the middle value: half earn more, half earn less) · SOC code (the standard U.S. job code).
+- **Where it lives:** `dataset/bls/` · `scripts/convert-bls.mjs` · tables `bls_wages`, `bls_projections` · `docs/adr/0003-bls-pay-and-outlook.md`.
+
+## 17. Built career facts and filters
+
+- **What:** One row per career with its job zone, pay, growth and interest scores, plus a filter function.
+- **Why:** The stretch goals: filter by education or pay, and match a person's interests to careers.
+- **How it works:** `career_search` now also holds each career's preparation level, median pay, growth and its 6 interest scores. `filter_careers` keeps careers under a preparation level and above a pay or growth level, then ranks them by how well they match the chosen interests. Tested on a practice database: "artistic and social, little preparation, $50,000+" returned Choreographers first.
+- **New words:** RIASEC (O*NET's 6 interest areas: realistic, investigative, artistic, social, enterprising, conventional) · job zone (how much preparation a career needs, 1 to 5).
+- **Where it lives:** `supabase/migrations/0001_onet_tables.sql` (`career_search`, `filter_careers`) · `scripts/import-onet.mjs`.
+
+## 18. Made the agent a coach
+
+- **What:** New rules and a fourth tool for the AI.
+- **Why:** The brief asks for a coach-like feel, cited careers and a clear "no match / out of scope" reply.
+- **How it works:** The AI asks 1 or 2 clarifying questions when a request is vague, suggests related careers, names every career with its O*NET code, and says where each fact comes from (O*NET or BLS). It must say "I don't have that in my O*NET data" when nothing fits, and decline off-topic questions. The new `filter_careers` tool handles interests, education and pay.
+- **New words:** system prompt (the standing rules the AI gets before every chat) · clarifying question (a question to understand what someone means).
+- **Where it lives:** `src/server/agent.ts`.
+
+## 19. Showed progress while it works
+
+- **What:** The chat shows each step as it happens, for example "Searching O*NET for nurse".
+- **Why:** The brief asks for progress, and answers take a few seconds.
+- **How it works:** The server sends one short line per step while the agent works, then the answer, over a single connection. The page shows the current step with a spinner and ticks off the earlier ones. Screen readers announce the steps too.
+- **New words:** streaming (sending a reply in pieces as it is ready) · NDJSON (one small JSON message per line).
+- **Where it lives:** `src/app/api/chat/route.ts` · `src/components/Chat.tsx`.
+
+## 20. Put the AI and data code in a service layer
+
+- **What:** Moved the AI and database code into `src/server/`.
+- **Why:** The brief asks for the AI call in a server-side service layer, so the key never reaches the browser.
+- **How it works:** `agent.ts` (AI service) and `onet.ts` (retrieval service) are marked server-only, so the build fails if browser code tries to use them.
+- **New words:** service layer (code that does one job for the app, kept apart from the screens).
+- **Where it lives:** `src/server/agent.ts` · `src/server/onet.ts`.
+
+## 21. Added the dataset folder
+
+- **What:** The files the agent's answers come from, kept in the repo.
+- **Why:** The brief lists "the dataset files for your agent's brain" as a deliverable.
+- **How it works:** `dataset/` holds the O*NET zip (16 MB), the 2 original BLS spreadsheets and the 2 cleaned CSV files, with a README on what each is and how they join.
+- **New words:** dataset (a set of data files used together).
+- **Where it lives:** `dataset/README.md`.
+
+## 22. Wrote the AI evals
+
+- **What:** 10 test questions with expected results, and a script that runs them.
+- **Why:** The brief lists AI evals as a tool. They show whether the bot follows its rules.
+- **How it works:** The script asks each question to the running app and checks simple rules: does it cite the right O*NET career, mention pay, ask a question when vague, decline off-topic or made-up careers. It writes a report with every answer. Not run yet: it needs the keys.
+- **New words:** eval (evaluation: a repeatable test of an AI's answers).
+- **Where it lives:** `evals/cases.json` · `scripts/run-evals.mjs` · results in `evals/results.md`.
+
+## 23. Rewrote the README
+
+- **What:** A README with what the app does, how it works, and setup and run steps.
+- **Why:** The brief asks for it.
+- **How it works:** It covers install, settings, loading the data, running the app and the evals, plus the Vercel settings.
+- **New words:** README (the first page people see in a repo).
+- **Where it lives:** `README.md`.
+
 ---
 
 ## Next steps
@@ -123,7 +195,7 @@ Plain facts about each step, in order. Newest at the bottom.
 | Step | Who |
 | --- | --- |
 | Create the Supabase project and the OpenRouter key, fill in `.env.local` | Barbara |
-| Load the data and test real answers | Claude |
+| Load the data, run the evals, fix what fails | Claude |
 | Merge pull request #1 | Barbara |
 | Import the repo in Vercel and add the settings | Barbara, with Claude guiding |
 | Test the live app, Supabase diagram screenshot | Claude and Barbara |
