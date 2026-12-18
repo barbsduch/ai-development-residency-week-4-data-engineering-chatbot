@@ -1,279 +1,347 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
-import CircularProgress from "@mui/material/CircularProgress";
-import Container from "@mui/material/Container";
-import Link from "@mui/material/Link";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import SendIcon from "@mui/icons-material/Send";
-import RestartAltIcon from "@mui/icons-material/RestartAlt";
-import ExploreOutlinedIcon from "@mui/icons-material/ExploreOutlined";
-import { Markdown } from "./Markdown";
+import { useRef, useState } from "react";
+import { Mascot } from "./Mascot";
+import { WelcomeLoader } from "./WelcomeLoader";
+import Image from "next/image";
+import Mic from "@mui/icons-material/MicNoneRounded";
+import { useDictation } from "./useDictation";
+import { useColorScheme } from "@mui/material/styles";
+import Moon from "@mui/icons-material/DarkModeOutlined";
+import Sun from "@mui/icons-material/LightModeOutlined";
+import Add from "@mui/icons-material/Add";
+import Close from "@mui/icons-material/Close";
+import ArrowUpward from "@mui/icons-material/ArrowUpward";
+import StopRounded from "@mui/icons-material/StopRounded";
+import NorthEast from "@mui/icons-material/NorthEast";
+import CasinoOutlined from "@mui/icons-material/CasinoOutlined";
+import VerifiedOutlined from "@mui/icons-material/VerifiedOutlined";
+import TextareaAutosize from "@mui/material/TextareaAutosize";
+import { useChat } from "./useChat";
+import { Conversation } from "./Conversation";
+import "./pip.css";
 
-type Source = { code: string; title: string };
-type Message = { role: "user" | "assistant"; content: string; sources?: Source[] };
+import { starters, ideas } from "./starters";
 
-const STARTERS = [
-  "I love working with animals and being outdoors. What careers fit me?",
-  "What does a registered nurse do, what training is needed, and what is the pay?",
-  "Creative careers that need little training and pay over $50,000",
-  "Which careers are like graphic designers?",
-];
+function ThemeSwitch() {
+  const { mode, systemMode, setMode } = useColorScheme();
+  const dark = (mode === "system" ? systemMode : mode) === "dark";
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+  return (
+    <button
+      type="button"
+      className="themeSwitch"
+      title={label}
+      aria-label={label}
+      onClick={() => setMode(dark ? "light" : "dark")}
+    >
+      <Moon className="moon" />
+      <Sun className="sun" />
+    </button>
+  );
+}
 
 export function Chat() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [steps, setSteps] = useState<string[]>([]);
-  const endRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const chat = useChat();
+  const voice = useDictation();
 
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, loading]);
+  const { input, setInput, loading, messages, send } = chat;
+  const home = !messages.length;
+  const field = useRef<HTMLTextAreaElement>(null);
+  const modal = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const [detail, setDetail] = useState("");
+  const starter = active === null ? null : starters[active];
+  const value = starter ? detail : input;
+  const limit = starter ? 300 : 1500;
 
-  async function send(text: string) {
-    const question = text.trim();
-    if (!question || loading) return;
-    const next: Message[] = [...messages, { role: "user", content: question }];
-    setMessages(next);
-    setInput("");
-    setError(null);
-    setSteps([]);
-    setLoading(true);
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
-      });
-      if (!res.ok || !res.body) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Something went wrong.");
-      }
-      // Read progress lines as they arrive, then the final answer.
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let finished = false;
-      while (!finished) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() ?? "";
-        for (const line of lines) {
-          if (!line.trim()) continue;
-          const event = JSON.parse(line);
-          if (event.type === "status") setSteps((s) => [...s, event.text]);
-          if (event.type === "error") throw new Error(event.error);
-          if (event.type === "answer") {
-            setMessages([...next, { role: "assistant", content: event.reply, sources: event.sources }]);
-            finished = true;
-          }
+  function choose(index: number | null) {
+    voice.reset();
+    setActive(index);
+    setDetail("");
+    field.current?.focus();
+  }
+
+  function submit(unsure = false) {
+    if (loading || (!unsure && !value.trim())) return;
+    const question = starter
+      ? unsure
+        ? starter.unsure
+        : starter.build(detail.trim().replace(/[.?!]+$/, ""))
+      : input;
+    voice.reset();
+    setActive(null);
+    setDetail("");
+    send(question);
+  }
+
+  function suggest() {
+    voice.reset();
+    const choices = ideas.filter((i) => i !== input);
+    setInput(choices[Math.floor(Math.random() * choices.length)]);
+    field.current?.focus();
+  }
+  const composer = (
+    <form
+      className="ask"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      {starter && (
+        <div className="guide">
+          <label htmlFor="question">{starter.question}</label>
+          <button
+            type="button"
+            aria-label="Back to all questions"
+            onClick={() => choose(null)}
+          >
+            <Close fontSize="small" />
+          </button>
+        </div>
+      )}
+      <TextareaAutosize
+        id="question"
+        ref={field}
+        maxRows={5}
+        readOnly={voice.busy}
+        maxLength={limit}
+        aria-label={starter ? undefined : "Ask Pip about careers"}
+        placeholder={
+          starter?.hint ??
+          (home ? "Ask me anything about careers…" : "Ask a follow-up…")
         }
-      }
-      if (!finished) throw new Error("The answer was cut off. Please try again.");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong.");
-    } finally {
-      setLoading(false);
-      inputRef.current?.focus();
-    }
-  }
-
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    send(input);
-  }
-
-  function onKeyDown(e: KeyboardEvent) {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      send(input);
-    }
-  }
-
-  return (
-    <Box sx={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
-      <Box component="header" sx={{ bgcolor: "primary.main", color: "primary.contrastText", py: 2 }}>
-        <Container maxWidth="md" sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-          <ExploreOutlinedIcon aria-hidden />
-          <Box sx={{ flex: 1 }}>
-            <Typography component="h1" variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-              Career Coach
-            </Typography>
-            <Typography variant="body2">Answers only from official U.S. career data (O*NET + BLS)</Typography>
-          </Box>
-          {messages.length > 0 && (
-            <Button
-              color="inherit"
-              startIcon={<RestartAltIcon />}
-              onClick={() => {
-                setMessages([]);
-                setError(null);
-              }}
-            >
-              New chat
-            </Button>
+        value={value}
+        onChange={(e) => (starter ? setDetail : setInput)(e.target.value)}
+        onKeyDown={(e) => {
+          if (voice.busy) {
+            if (e.key === "Escape") voice.reset();
+            return;
+          }
+          if (starter && e.key === "Escape") choose(null);
+          if (
+            e.key === "Enter" &&
+            !e.shiftKey &&
+            !e.nativeEvent.isComposing &&
+            !loading
+          ) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+      />
+      {voice.notice && (
+        <div className="voice-status" role="status">
+          {voice.notice}
+          {voice.pack && (
+            <button type="button" onClick={voice.install}>
+              Download English
+            </button>
           )}
-        </Container>
-      </Box>
-
-      <Container component="main" maxWidth="md" sx={{ flex: 1, py: 3 }}>
-        {messages.length === 0 && (
-          <Box sx={{ mb: 3 }}>
-            <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
-              Explore careers that fit you
-            </Typography>
-            <Typography sx={{ mb: 2 }}>
-              Tell me what you enjoy, or ask about any job: what it involves, the skills and training it needs, pay and
-              outlook, and careers like it. I only use official U.S. data (O*NET and the Bureau of Labor Statistics), so if
-              it is not in my data, I will tell you.
-            </Typography>
-            <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>
-              Try one of these
-            </Typography>
-            <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 1 }}>
-              {STARTERS.map((s) => (
-                <Chip
-                  key={s}
-                  label={s}
-                  onClick={() => send(s)}
-                  variant="outlined"
-                  color="primary"
-                  sx={{ height: "auto", py: 1, "& .MuiChip-label": { whiteSpace: "normal" } }}
-                />
+          <button
+            type="button"
+            aria-label="Dismiss dictation"
+            onClick={voice.reset}
+          >
+            <Close fontSize="small" />
+          </button>
+        </div>
+      )}
+      <div className="tools">
+        {starter ? (
+          <button type="button" className="idea" onClick={() => submit(true)}>
+            I’m not sure
+          </button>
+        ) : (
+          home && (
+            <button type="button" className="idea" onClick={suggest}>
+              <CasinoOutlined />
+              Surprise me
+            </button>
+          )
+        )}
+        {value.length > limit - 50 && (
+          <small>
+            {value.length}/{limit}
+          </small>
+        )}
+        {!loading && (
+          <button
+            type="button"
+            className="mic"
+            aria-label={voice.busy ? "Stop dictation" : "Dictate a message"}
+            title={voice.busy ? "Stop dictation" : "Dictate a message"}
+            aria-pressed={voice.busy}
+            disabled={!voice.busy && value.length >= limit}
+            onClick={() =>
+              voice.busy
+                ? voice.stop()
+                : voice.start(
+                    value,
+                    limit,
+                    starter ? setDetail : setInput,
+                    () => field.current?.focus(),
+                  )
+            }
+          >
+            {voice.busy ? <StopRounded /> : <Mic />}
+          </button>
+        )}
+        {loading ? (
+          <button
+            key="stop"
+            className="submit"
+            type="button"
+            aria-label="Stop response"
+            onClick={chat.stop}
+          >
+            <StopRounded />
+          </button>
+        ) : (
+          <button
+            key="send"
+            className="submit"
+            aria-label="Send message"
+            disabled={!value.trim() || voice.busy}
+          >
+            <ArrowUpward />
+          </button>
+        )}
+      </div>
+    </form>
+  );
+  return (
+    <div className={home ? "pip welcome" : "pip thread"}>
+      <WelcomeLoader />
+      <header>
+        <div className="brand">
+          <Image src="/icon.svg" alt="" width={39} height={39} />
+          Pip<span>Career coach</span>
+        </div>
+        <ThemeSwitch />
+        <button
+          className="fresh"
+          onClick={() => {
+            choose(null);
+            chat.newChat();
+            field.current?.focus();
+          }}
+        >
+          <Add />
+          New chat
+        </button>
+      </header>
+      {home ? (
+        <main className="landing">
+          <Mascot writing={!!value.trim()} />
+          <h1>
+            Hi, I’m <em>Pip!</em>
+          </h1>
+          <p>Let’s find a career that feels like you.</p>
+          {composer}
+          {starter ? (
+            <div className="examples" role="group" aria-label="Example answers">
+              {starter.examples.map((example) => (
+                <button
+                  key={example}
+                  onClick={() => {
+                    voice.reset();
+                    setDetail(example);
+                    field.current?.focus();
+                  }}
+                >
+                  {example}
+                </button>
               ))}
-            </Stack>
-          </Box>
-        )}
-
-        <Stack component="ol" spacing={2} aria-label="Conversation" aria-live="polite" sx={{ listStyle: "none", p: 0, m: 0 }}>
-          {messages.map((m, i) => (
-            <Box component="li" key={i} sx={{ display: "flex", justifyContent: m.role === "user" ? "flex-end" : "flex-start" }}>
-              <Paper
-                elevation={0}
-                sx={{
-                  px: 2,
-                  py: 1.5,
-                  maxWidth: { xs: "95%", sm: "85%" },
-                  bgcolor: m.role === "user" ? "primary.main" : "background.paper",
-                  color: m.role === "user" ? "primary.contrastText" : "text.primary",
-                  border: m.role === "user" ? "none" : 1,
-                  borderColor: "divider",
-                }}
-              >
-                <Typography component="h3" variant="caption" sx={{ fontWeight: 700, display: "block", mb: 0.5 }}>
-                  {m.role === "user" ? "You" : "Career Coach"}
-                </Typography>
-                {m.role === "user" ? (
-                  <Typography sx={{ whiteSpace: "pre-wrap" }}>{m.content}</Typography>
-                ) : (
-                  <Markdown text={m.content} />
-                )}
-                {m.sources && m.sources.length > 0 && (
-                  <Box sx={{ mt: 1.5 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                      O*NET careers used (opens O*NET OnLine):
-                    </Typography>
-                    <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 0.75, mt: 0.5 }}>
-                      {m.sources.map((s) => (
-                        <Chip
-                          key={s.code}
-                          size="small"
-                          component="a"
-                          clickable
-                          href={`https://www.onetonline.org/link/summary/${s.code}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          label={`${s.title} (${s.code})`}
-                        />
-                      ))}
-                    </Stack>
-                  </Box>
-                )}
-              </Paper>
-            </Box>
-          ))}
-        </Stack>
-
-        {loading && (
-          <Box sx={{ mt: 2 }} role="status" aria-live="polite">
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <CircularProgress size={20} aria-hidden />
-              <Typography sx={{ fontWeight: 600 }}>{steps[steps.length - 1] ?? "Starting"}...</Typography>
-            </Stack>
-            {steps.length > 1 && (
-              <Box component="ul" sx={{ m: 0, mt: 0.5, pl: 4.5, color: "text.secondary" }}>
-                {steps.slice(0, -1).map((s, i) => (
-                  <Typography component="li" variant="body2" key={i}>
-                    {s} ✓
-                  </Typography>
-                ))}
-              </Box>
-            )}
-          </Box>
-        )}
-        {error && (
-          <Alert severity="error" sx={{ mt: 2 }}>
-            {error}
-          </Alert>
-        )}
-        <div ref={endRef} />
-      </Container>
-
-      <Box
-        component="form"
-        onSubmit={onSubmit}
-        sx={{ position: "sticky", bottom: 0, bgcolor: "background.default", borderTop: 1, borderColor: "divider", py: 1.5 }}
-      >
-        <Container maxWidth="md" sx={{ display: "flex", gap: 1, alignItems: "flex-end" }}>
-          <TextField
-            inputRef={inputRef}
-            label="Ask about a career"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={onKeyDown}
-            multiline
-            maxRows={4}
-            fullWidth
-            size="small"
-            slotProps={{ htmlInput: { maxLength: 1500 } }}
-            sx={{ bgcolor: "background.paper" }}
+            </div>
+          ) : (
+            <div className="starters">
+              {starters.map(({ title }, i) => (
+                <button key={title} onClick={() => choose(i)}>
+                  <span
+                    className="art"
+                    style={{ backgroundPosition: (i * 100) / 3 + "% 0" }}
+                  />
+                  <NorthEast />
+                  {title}
+                </button>
+              ))}
+            </div>
+          )}
+        </main>
+      ) : (
+        <>
+          <Conversation
+            {...chat}
+            send={(text) => {
+              voice.reset();
+              send(text);
+            }}
+            retry={() => {
+              voice.reset();
+              chat.retry();
+            }}
           />
-          <Button type="submit" variant="contained" disabled={loading || !input.trim()} endIcon={<SendIcon />} sx={{ minHeight: 40 }}>
-            Send
-          </Button>
-        </Container>
-      </Box>
-      <Box component="footer">
-        <Container maxWidth="md" sx={{ pb: 2 }}>
-          <Typography variant="caption" component="p" sx={{ color: "text.secondary" }}>
-            Pay and job outlook come from the{" "}
-            <Link href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">
+          <div className="dock">{composer}</div>
+        </>
+      )}
+      <footer>
+        <button onClick={() => modal.current?.showModal()}>
+          <VerifiedOutlined />
+          Powered by O*NET &amp; BLS data
+        </button>
+        <span>·</span>Pip can make mistakes.
+      </footer>
+      <dialog
+        ref={modal}
+        aria-labelledby="panel-title"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) modal.current?.close();
+        }}
+      >
+        <div className="panel">
+          <button
+            aria-label="Close"
+            className="close"
+            onClick={() => modal.current?.close()}
+          >
+            <Close />
+          </button>
+          <h2 id="panel-title">Where answers come from</h2>
+          <p>
+            Pip uses official U.S. career data. Pay and job outlook come from
+            the{" "}
+            <a
+              href="https://www.bls.gov/oes/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               U.S. Bureau of Labor Statistics
-            </Link>{" "}
-            (May 2025 wages, 2025-35 projections). This site includes information from the{" "}
-            <Link href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener noreferrer">
+            </a>{" "}
+            (May 2025 wages, 2025-35 projections). This site includes
+            information from the{" "}
+            <a
+              href="https://www.onetcenter.org/database.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               O*NET 31.1 Database
-            </Link>{" "}
-            by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the{" "}
-            <Link href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            </a>{" "}
+            by the U.S. Department of Labor, Employment and Training
+            Administration (USDOL/ETA), used under the{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               CC BY 4.0
-            </Link>{" "}
-            license. O*NET® is a trademark of USDOL/ETA. This app has modified some of this information; USDOL/ETA has not
-            approved, endorsed or tested these changes. AI answers can contain mistakes.
-          </Typography>
-        </Container>
-      </Box>
-    </Box>
+            </a>{" "}
+            license. O*NET® is a trademark of USDOL/ETA. This app has modified
+            some of this information; USDOL/ETA has not approved, endorsed or
+            tested these changes. AI answers can contain mistakes.
+          </p>
+        </div>
+      </dialog>
+    </div>
   );
 }

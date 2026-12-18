@@ -1,0 +1,145 @@
+.wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  color: var(--ink, #19213d);
+  overflow-wrap: anywhere;
+}
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  padding: 28px 20px 48px;
+}
+.inner {
+  max-width: 740px;
+  margin: auto;
+}
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.list > li {
+  margin-bottom: 24px;
+}
+.question {
+  background: var(--tint, #efefff);
+  padding: 13px 19px;
+  border-radius: 21px 21px 5px 21px;
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.pip,
+.progress > div:last-child,
+.actions,
+.prompts {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.pip {
+  font-weight: 750;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.answer,
+.progress > div:last-child,
+.prompts {
+  margin-left: 43px;
+}
+.sources {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted, #495374);
+}
+.sources summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 7px 0;
+  width: fit-content;
+}
+.sources a {
+  display: block;
+  padding: 6px 0;
+  color: var(--link, #404ac1);
+  text-underline-offset: 3px;
+}
+.actions,
+.prompts {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.actions {
+  margin-left: -6px;
+}
+.wrap button {
+  text-transform: none;
+}
+.actions button {
+  color: var(--muted, #58617a);
+  font-size: 13px;
+  min-height: 34px;
+}
+.actions button svg {
+  font-size: 16px;
+}
+.prompts button {
+  border-radius: 20px;
+  padding: 7px 14px;
+  border-color: var(--line, #d8dbfa);
+  color: var(--link, #404ac1);
+}
+.progress > div:last-child {
+  color: var(--muted, #51597c);
+  line-height: 1.6;
+}
+.progress span {
+  flex-shrink: 0;
+}
+.wrap .jump {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 6px;
+  background: var(--surface, white);
+  color: var(--copy, #374166);
+  border: 1px solid var(--line, #e2e5f3);
+  box-shadow: 0 3px 14px var(--ink, #19213d) 18;
+}
+.wrap .jump:hover {
+  background: var(--hover, #f2f3ff);
+}
+@media (max-width: 600px) {
+  .scroll {
+    padding: 18px 16px 46px;
+  }
+  .question {
+    max-width: 94%;
+  }
+  .answer,
+  .progress > div:last-child,
+  .prompts {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress .pip img {
+    transform-origin: center bottom;
+    animation: thinking 1.7s ease-in-out infinite;
+  }
+  @keyframes thinking {
+    30% {
+      transform: rotate(-10deg) translateY(-3px);
+    }
+    70% {
+      transform: rotate(8deg);
+    }
+  }
+}

@@ -1,0 +1,78 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    var(--sky, url(/sky.svg)) center 13% / 100% auto no-repeat,
+    var(--horizon, linear-gradient(#deeaff, #f3f7ff 54%, #fdfcff));
+  pointer-events: none;
+}
+.splash strong {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+.dots {
+  display: flex;
+  gap: 7px;
+  margin-top: 16px;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .splash img {
+    animation: float 1s ease-in-out infinite;
+  }
+  .dots i {
+    animation: pulse 0.85s ease-in-out infinite alternate;
+  }
+  .dots i:nth-child(2) {
+    animation-delay: -0.25s;
+  }
+  .dots i:last-child {
+    animation-delay: -0.5s;
+  }
+  .splash[data-ready="true"] {
+    animation: reveal 0.95s ease-out forwards;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.3;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+@keyframes reveal {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

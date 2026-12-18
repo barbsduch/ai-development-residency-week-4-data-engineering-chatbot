@@ -1,0 +1,161 @@
+.landing button.bird {
+  display: block;
+  aspect-ratio: 4/3;
+  border-radius: 50%;
+}
+.bird svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.heart {
+  opacity: 0;
+}
+.bird[data-happy="true"] .heart {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bird .breath {
+    transform-origin: 86px 118px;
+    animation: breathe 3.3s ease-in-out infinite;
+  }
+  .bird .wing {
+    transform-origin: 117px 76px;
+    animation: hello 7s ease-in-out infinite;
+  }
+  .bird .rays {
+    animation: rays 7s ease-in-out infinite;
+  }
+  .bird .blink {
+    transform-origin: 86px 64px;
+    animation: blink 6.1s infinite;
+  }
+  .bird .gaze {
+    transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+    transition: transform 0.22s ease-out;
+  }
+  .bird[data-writing="true"] .gaze {
+    transform: translateY(4px);
+  }
+  .bird[data-writing="true"] .wing {
+    animation: none;
+    transform: rotate(62deg);
+  }
+  .bird[data-writing="true"] .rays {
+    opacity: 0;
+    animation: none;
+  }
+  .bird use {
+    animation: glint 2.5s ease-in-out infinite alternate;
+  }
+  .bird use:nth-of-type(2) {
+    animation-delay: -1.6s;
+  }
+  .bird use:nth-of-type(3) {
+    animation-delay: -0.9s;
+  }
+  .bird[data-happy="true"] .wing {
+    animation: wave 0.32s ease-in-out 4;
+  }
+  .bird[data-happy="true"] .heart {
+    animation: love 1.25s ease-out both;
+  }
+  .bird[data-happy="true"] svg {
+    transform-origin: 50% 92%;
+    animation: hop 0.6s ease-in-out 2;
+  }
+  @keyframes breathe {
+    50% {
+      transform: scale(1.016, 0.964) rotate(1.6deg);
+    }
+  }
+  @keyframes hello {
+    0%,
+    16%,
+    100% {
+      transform: rotate(0);
+    }
+    4%,
+    12% {
+      transform: rotate(-24deg);
+    }
+    8% {
+      transform: rotate(13deg);
+    }
+    24%,
+    92% {
+      transform: rotate(65deg);
+    }
+  }
+  @keyframes rays {
+    0%,
+    15%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    95% {
+      opacity: 0;
+    }
+  }
+  @keyframes wave {
+    0%,
+    100% {
+      transform: rotate(12deg);
+    }
+    50% {
+      transform: rotate(-25deg);
+    }
+  }
+  @keyframes blink {
+    0%,
+    27%,
+    31%,
+    78%,
+    82%,
+    85%,
+    89%,
+    100% {
+      transform: scaleY(1);
+    }
+    29%,
+    80%,
+    87% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes glint {
+    from {
+      opacity: 0.32;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes love {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    24%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+  }
+  @keyframes hop {
+    15% {
+      transform: scale(1.06, 0.92);
+    }
+    48% {
+      transform: translateY(-12px) rotate(-5deg);
+    }
+    82% {
+      transform: scale(1.04, 0.96);
+    }
+  }
+}
