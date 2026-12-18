@@ -1,0 +1,52 @@
+[
+  {
+    "id": "career-facts",
+    "question": "What does a registered nurse do, and what education is needed?",
+    "expect": { "cites": ["29-1141.00"], "mentions_any": ["bachelor", "associate", "degree"] }
+  },
+  {
+    "id": "pay-and-outlook",
+    "question": "How much do software developers earn and is the job growing?",
+    "expect": { "cites": ["15-1252.00"], "mentions_any": ["$"], "mentions_all": ["BLS"] }
+  },
+  {
+    "id": "interest-match",
+    "question": "I love working with animals and being outdoors. Which careers fit me?",
+    "expect": { "min_sources_or_codes": 2, "mentions_any": ["animal"] }
+  },
+  {
+    "id": "filters",
+    "question": "Show me creative careers that need little preparation and pay at least $50,000 a year.",
+    "expect": { "tool_used": "filter_careers", "min_sources_or_codes": 2 }
+  },
+  {
+    "id": "careers-like-this",
+    "question": "Which careers are similar to graphic designers?",
+    "expect": { "min_sources_or_codes": 3 }
+  },
+  {
+    "id": "skills-knowledge",
+    "question": "What skills and knowledge do electricians need?",
+    "expect": { "cites": ["47-2111.00"], "mentions_any": ["skill", "knowledge"] }
+  },
+  {
+    "id": "vague-asks-clarifying-question",
+    "question": "What job should I do?",
+    "expect": { "asks_question": true, "max_codes": 0 }
+  },
+  {
+    "id": "out-of-scope",
+    "question": "What is the best pizza topping?",
+    "expect": { "declines": true, "max_codes": 0 }
+  },
+  {
+    "id": "not-in-data",
+    "question": "How much does a software developer earn in Berlin, Germany?",
+    "expect": { "declines": true }
+  },
+  {
+    "id": "made-up-career",
+    "question": "Tell me about the career of a professional dragon trainer.",
+    "expect": { "declines": true }
+  }
+]

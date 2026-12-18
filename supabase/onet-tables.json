@@ -1,0 +1,2199 @@
+[
+  {
+    "table": "content_model_reference",
+    "file": "content_model_reference.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 3006,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Description",
+        "name": "description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "job_zone_reference",
+    "file": "job_zone_reference.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 4,
+    "columns": [
+      {
+        "csv": "Job Zone",
+        "name": "job_zone",
+        "skip": false
+      },
+      {
+        "csv": "Name",
+        "name": "name",
+        "skip": false
+      },
+      {
+        "csv": "Experience",
+        "name": "experience",
+        "skip": false
+      },
+      {
+        "csv": "Education",
+        "name": "education",
+        "skip": false
+      },
+      {
+        "csv": "Job Training",
+        "name": "job_training",
+        "skip": false
+      },
+      {
+        "csv": "Examples",
+        "name": "examples",
+        "skip": false
+      },
+      {
+        "csv": "SVP Range",
+        "name": "svp_range",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "occupation_data",
+    "file": "occupation_data.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 1016,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": false
+      },
+      {
+        "csv": "Description",
+        "name": "description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "scales_reference",
+    "file": "scales_reference.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 33,
+    "columns": [
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Minimum",
+        "name": "minimum",
+        "skip": false
+      },
+      {
+        "csv": "Maximum",
+        "name": "maximum",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "abilities",
+    "file": "abilities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 94640,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Not Relevant",
+        "name": "not_relevant",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "abilities_to_work_activities",
+    "file": "abilities_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 381,
+    "columns": [
+      {
+        "csv": "Abilities Element ID",
+        "name": "abilities_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Abilities Element Name",
+        "name": "abilities_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element ID",
+        "name": "work_activities_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element Name",
+        "name": "work_activities_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "abilities_to_work_context",
+    "file": "abilities_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 139,
+    "columns": [
+      {
+        "csv": "Abilities Element ID",
+        "name": "abilities_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Abilities Element Name",
+        "name": "abilities_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element ID",
+        "name": "work_context_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element Name",
+        "name": "work_context_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "bls_projections",
+    "file": "bls_projections.csv",
+    "dir": "dataset/bls",
+    "rows": 831,
+    "columns": [
+      {
+        "csv": "SOC Code",
+        "name": "soc_code",
+        "skip": false
+      },
+      {
+        "csv": "Occupation Title",
+        "name": "occupation_title",
+        "skip": false
+      },
+      {
+        "csv": "Employment 2025 Thousands",
+        "name": "employment_2025_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Employment 2035 Thousands",
+        "name": "employment_2035_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Employment Change 2025-35 Thousands",
+        "name": "employment_change_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Employment Change 2025-35 Percent",
+        "name": "employment_change_percent",
+        "skip": false
+      },
+      {
+        "csv": "Annual Openings 2025-35 Thousands",
+        "name": "annual_openings_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Median Annual Wage 2025",
+        "name": "median_annual_wage_2025",
+        "skip": false
+      },
+      {
+        "csv": "Typical Education For Entry",
+        "name": "typical_education_for_entry",
+        "skip": false
+      },
+      {
+        "csv": "Work Experience Needed",
+        "name": "work_experience_needed",
+        "skip": false
+      },
+      {
+        "csv": "On The Job Training",
+        "name": "on_the_job_training",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "bls_wages",
+    "file": "bls_wages.csv",
+    "dir": "dataset/bls",
+    "rows": 830,
+    "columns": [
+      {
+        "csv": "SOC Code",
+        "name": "soc_code",
+        "skip": false
+      },
+      {
+        "csv": "Occupation Title",
+        "name": "occupation_title",
+        "skip": false
+      },
+      {
+        "csv": "Employment",
+        "name": "employment",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 10th Percentile",
+        "name": "annual_wage_10th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 25th Percentile",
+        "name": "annual_wage_25th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Median Wage",
+        "name": "annual_median_wage",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 75th Percentile",
+        "name": "annual_wage_75th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 90th Percentile",
+        "name": "annual_wage_90th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Mean Wage",
+        "name": "annual_mean_wage",
+        "skip": false
+      },
+      {
+        "csv": "Hourly Median Wage",
+        "name": "hourly_median_wage",
+        "skip": false
+      },
+      {
+        "csv": "Wage Basis",
+        "name": "wage_basis",
+        "skip": false
+      },
+      {
+        "csv": "Wage Note",
+        "name": "wage_note",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "career_interest_type_keywords",
+    "file": "career_interest_type_keywords.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 75,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Keyword",
+        "name": "keyword",
+        "skip": false
+      },
+      {
+        "csv": "Keyword Type",
+        "name": "keyword_type",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "career_interest_types",
+    "file": "career_interest_types.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 8307,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "career_interest_types_to_knowledge",
+    "file": "career_interest_types_to_knowledge.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 36,
+    "columns": [
+      {
+        "csv": "Career Interest Type Element ID",
+        "name": "career_interest_type_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Career Interest Type Element Name",
+        "name": "career_interest_type_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Knowledge Element ID",
+        "name": "knowledge_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Knowledge Element Name",
+        "name": "knowledge_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "education",
+    "file": "education.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 11495,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "education_categories",
+    "file": "education_categories.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 24,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Category Description",
+        "name": "category_description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "emerging_tasks",
+    "file": "emerging_tasks.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 338,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Task",
+        "name": "task",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Original Task ID",
+        "name": "original_task_id",
+        "skip": false
+      },
+      {
+        "csv": "Original Task",
+        "name": "original_task",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "essential_skills",
+    "file": "essential_skills.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 18200,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Not Relevant",
+        "name": "not_relevant",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "essential_skills_to_work_activities",
+    "file": "essential_skills_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 110,
+    "columns": [
+      {
+        "csv": "Essential Skills Element ID",
+        "name": "essential_skills_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Essential Skills Element Name",
+        "name": "essential_skills_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element ID",
+        "name": "work_activities_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element Name",
+        "name": "work_activities_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "essential_skills_to_work_context",
+    "file": "essential_skills_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 39,
+    "columns": [
+      {
+        "csv": "Essential Skills Element ID",
+        "name": "essential_skills_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Essential Skills Element Name",
+        "name": "essential_skills_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element ID",
+        "name": "work_context_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element Name",
+        "name": "work_context_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "gwas_to_iwas",
+    "file": "gwas_to_iwas.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 332,
+    "columns": [
+      {
+        "csv": "GWA Element ID",
+        "name": "gwa_element_id",
+        "skip": false
+      },
+      {
+        "csv": "GWA Element Name",
+        "name": "gwa_element_name",
+        "skip": false
+      },
+      {
+        "csv": "IWA Element ID",
+        "name": "iwa_element_id",
+        "skip": false
+      },
+      {
+        "csv": "IWA Element Name",
+        "name": "iwa_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "gwas_to_iwas_to_dwas",
+    "file": "gwas_to_iwas_to_dwas.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 2087,
+    "columns": [
+      {
+        "csv": "GWA Element ID",
+        "name": "gwa_element_id",
+        "skip": false
+      },
+      {
+        "csv": "GWA Element Name",
+        "name": "gwa_element_name",
+        "skip": false
+      },
+      {
+        "csv": "IWA Element ID",
+        "name": "iwa_element_id",
+        "skip": false
+      },
+      {
+        "csv": "IWA Element Name",
+        "name": "iwa_element_name",
+        "skip": false
+      },
+      {
+        "csv": "DWA Element ID",
+        "name": "dwa_element_id",
+        "skip": false
+      },
+      {
+        "csv": "DWA Element Name",
+        "name": "dwa_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "interests_illustrative_activities",
+    "file": "interests_illustrative_activities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 188,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Interest Type",
+        "name": "interest_type",
+        "skip": false
+      },
+      {
+        "csv": "Activity",
+        "name": "activity",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "interests_illustrative_occupations",
+    "file": "interests_illustrative_occupations.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 186,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Interest Type",
+        "name": "interest_type",
+        "skip": false
+      },
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      }
+    ]
+  },
+  {
+    "table": "job_titles",
+    "file": "job_titles.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 54295,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Job Title",
+        "name": "job_title",
+        "skip": false
+      },
+      {
+        "csv": "Short Title",
+        "name": "short_title",
+        "skip": false
+      },
+      {
+        "csv": "Source(s)",
+        "name": "sources",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "job_zones",
+    "file": "job_zones.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 923,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Job Zone",
+        "name": "job_zone",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "knowledge",
+    "file": "knowledge.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 60060,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Not Relevant",
+        "name": "not_relevant",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "level_scale_anchors",
+    "file": "level_scale_anchors.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 483,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Anchor Value",
+        "name": "anchor_value",
+        "skip": false
+      },
+      {
+        "csv": "Anchor Description",
+        "name": "anchor_description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "occupation_level_metadata",
+    "file": "occupation_level_metadata.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 32280,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Item",
+        "name": "item",
+        "skip": false
+      },
+      {
+        "csv": "Response",
+        "name": "response",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Percent",
+        "name": "percent",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "related_occupations",
+    "file": "related_occupations.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 18460,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Related O*NET-SOC Code",
+        "name": "related_onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Related Title",
+        "name": "related_title",
+        "skip": false
+      },
+      {
+        "csv": "Relatedness Tier",
+        "name": "relatedness_tier",
+        "skip": false
+      },
+      {
+        "csv": "Index",
+        "name": "index",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "sample_of_reported_titles",
+    "file": "sample_of_reported_titles.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 8189,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Reported Job Title",
+        "name": "reported_job_title",
+        "skip": false
+      },
+      {
+        "csv": "Shown in My Next Move",
+        "name": "shown_in_my_next_move",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "software_skills",
+    "file": "software_skills.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 31821,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Workplace Example",
+        "name": "workplace_example",
+        "skip": false
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Hot Technology",
+        "name": "hot_technology",
+        "skip": false
+      },
+      {
+        "csv": "In Demand",
+        "name": "in_demand",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "specific_interest_areas",
+    "file": "specific_interest_areas.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 73062,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "specific_interest_areas_to_career_interest_types",
+    "file": "specific_interest_areas_to_career_interest_types.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 53,
+    "columns": [
+      {
+        "csv": "Specific Interest Areas Element ID",
+        "name": "specific_interest_areas_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Specific Interest Areas Element Name",
+        "name": "specific_interest_areas_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Career Interest Types Element ID",
+        "name": "career_interest_types_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Career Interest Types Element Name",
+        "name": "career_interest_types_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "specific_interest_areas_to_knowledge",
+    "file": "specific_interest_areas_to_knowledge.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 34,
+    "columns": [
+      {
+        "csv": "Specific Interest Area Element ID",
+        "name": "specific_interest_area_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Specific Interest Area Element Name",
+        "name": "specific_interest_area_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Knowledge Element ID",
+        "name": "knowledge_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Knowledge Element Name",
+        "name": "knowledge_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "survey_booklet_locations",
+    "file": "survey_booklet_locations.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 211,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Survey Item Number",
+        "name": "survey_item_number",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "task_categories",
+    "file": "task_categories.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 7,
+    "columns": [
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Category Description",
+        "name": "category_description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "task_ratings",
+    "file": "task_ratings.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 165780,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Task ID",
+        "name": "task_id",
+        "skip": false
+      },
+      {
+        "csv": "Task",
+        "name": "task",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "task_statements",
+    "file": "task_statements.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 18838,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Task ID",
+        "name": "task_id",
+        "skip": false
+      },
+      {
+        "csv": "Task",
+        "name": "task",
+        "skip": false
+      },
+      {
+        "csv": "Task Type",
+        "name": "task_type",
+        "skip": false
+      },
+      {
+        "csv": "Incumbents Responding",
+        "name": "incumbents_responding",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "tasks_to_dwas",
+    "file": "tasks_to_dwas.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 24087,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Task ID",
+        "name": "task_id",
+        "skip": false
+      },
+      {
+        "csv": "Task",
+        "name": "task",
+        "skip": false
+      },
+      {
+        "csv": "DWA Element ID",
+        "name": "dwa_element_id",
+        "skip": false
+      },
+      {
+        "csv": "DWA Element Name",
+        "name": "dwa_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "training_and_experience",
+    "file": "training_and_experience.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 26812,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "training_and_experience_categories",
+    "file": "training_and_experience_categories.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 29,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Category Description",
+        "name": "category_description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "transferable_skills",
+    "file": "transferable_skills.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 45500,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Not Relevant",
+        "name": "not_relevant",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "transferable_skills_to_work_activities",
+    "file": "transferable_skills_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 122,
+    "columns": [
+      {
+        "csv": "Transferable Skills Element ID",
+        "name": "transferable_skills_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Transferable Skills Element Name",
+        "name": "transferable_skills_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element ID",
+        "name": "work_activities_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element Name",
+        "name": "work_activities_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "transferable_skills_to_work_context",
+    "file": "transferable_skills_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 57,
+    "columns": [
+      {
+        "csv": "Transferable Skills Element ID",
+        "name": "transferable_skills_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Transferable Skills Element Name",
+        "name": "transferable_skills_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element ID",
+        "name": "work_context_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element Name",
+        "name": "work_context_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "work_activities",
+    "file": "work_activities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 74702,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Not Relevant",
+        "name": "not_relevant",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "work_context",
+    "file": "work_context.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 305389,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "N",
+        "name": "n",
+        "skip": false
+      },
+      {
+        "csv": "Standard Error",
+        "name": "standard_error",
+        "skip": false
+      },
+      {
+        "csv": "Lower CI Bound",
+        "name": "lower_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Upper CI Bound",
+        "name": "upper_ci_bound",
+        "skip": false
+      },
+      {
+        "csv": "Recommend Suppress",
+        "name": "recommend_suppress",
+        "skip": false
+      },
+      {
+        "csv": "Not Relevant",
+        "name": "not_relevant",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "work_context_categories",
+    "file": "work_context_categories.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 281,
+    "columns": [
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Category",
+        "name": "category",
+        "skip": false
+      },
+      {
+        "csv": "Category Description",
+        "name": "category_description",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "work_styles",
+    "file": "work_styles.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 37422,
+    "columns": [
+      {
+        "csv": "O*NET-SOC Code",
+        "name": "onetsoc_code",
+        "skip": false
+      },
+      {
+        "csv": "Title",
+        "name": "title",
+        "skip": true
+      },
+      {
+        "csv": "Element ID",
+        "name": "element_id",
+        "skip": false
+      },
+      {
+        "csv": "Element Name",
+        "name": "element_name",
+        "skip": false
+      },
+      {
+        "csv": "Scale ID",
+        "name": "scale_id",
+        "skip": false
+      },
+      {
+        "csv": "Scale Name",
+        "name": "scale_name",
+        "skip": false
+      },
+      {
+        "csv": "Data Value",
+        "name": "data_value",
+        "skip": false
+      },
+      {
+        "csv": "Date",
+        "name": "date",
+        "skip": false
+      },
+      {
+        "csv": "Domain Source",
+        "name": "domain_source",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "work_styles_to_work_activities",
+    "file": "work_styles_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 303,
+    "columns": [
+      {
+        "csv": "Work Styles Element ID",
+        "name": "work_styles_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Styles Element Name",
+        "name": "work_styles_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element ID",
+        "name": "work_activities_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Activities Element Name",
+        "name": "work_activities_element_name",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "work_styles_to_work_context",
+    "file": "work_styles_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
+    "rows": 266,
+    "columns": [
+      {
+        "csv": "Work Styles Element ID",
+        "name": "work_styles_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Styles Element Name",
+        "name": "work_styles_element_name",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element ID",
+        "name": "work_context_element_id",
+        "skip": false
+      },
+      {
+        "csv": "Work Context Element Name",
+        "name": "work_context_element_name",
+        "skip": false
+      }
+    ]
+  }
+]
