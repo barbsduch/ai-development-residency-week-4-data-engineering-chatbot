@@ -1,0 +1,45 @@
+{
+  "name": "career-coach-chatbot",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "data:download": "node scripts/download-onet.mjs",
+    "data:schema": "node scripts/generate-schema.mjs",
+    "data:import": "node --env-file=.env.local scripts/import-onet.mjs",
+    "data:diagram": "node scripts/generate-diagram.mjs"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@mui/material-nextjs": "^9.6.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/pg": "^8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "csv-parse": "^6",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "pg": "^8",
+    "pg-copy-streams": "^7",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
+  }
+}
