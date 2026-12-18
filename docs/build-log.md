@@ -230,11 +230,11 @@ Plain facts about each step, in order. Newest at the bottom.
 
 ## 29. Added the Supabase database diagram
 
-- **What:** The database diagram exported from Supabase's Schema Visualizer, saved in the repo.
+- **What:** A diagram of the whole Supabase database: all 50 tables, their keys, row counts and the 63 links between them.
 - **Why:** The brief lists "your database architecture diagram from Supabase" as a deliverable.
-- **How it works:** In the Supabase project "career-coach", Database → Schema Visualizer → Auto layout → Export → Download as SVG. It shows all 50 tables in the public schema, their columns and the links between them.
-- **New words:** SVG (a picture format that stays sharp at any zoom) · schema visualizer (Supabase's tool that draws the database).
-- **Where it lives:** `docs/supabase-schema.svg`.
+- **How it works:** Supabase's Schema Visualizer can only export what fits on the screen, so its SVG showed about 6 of the 50 tables. Instead, a script reads the table list, keys, links and row counts straight from the live Supabase database and draws them as one SVG. The 4 reference tables and `career_search` sit at the top, and coloured lines show which reference table each table points to.
+- **New words:** SVG (a picture format that stays sharp at any zoom) · catalog (the database's own list of its tables, columns and keys).
+- **Where it lives:** `docs/supabase-schema.svg` · `scripts/draw-supabase-diagram.mjs` (`npm run data:diagram-svg`).
 
 ---
 

@@ -13,7 +13,8 @@
     "data:import": "node --env-file=.env.local scripts/import-onet.mjs",
     "data:diagram": "node scripts/generate-diagram.mjs",
     "data:bls": "node scripts/convert-bls.mjs",
-    "eval": "node scripts/run-evals.mjs"
+    "eval": "node scripts/run-evals.mjs",
+    "data:diagram-svg": "node --env-file=.env.local scripts/draw-supabase-diagram.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
