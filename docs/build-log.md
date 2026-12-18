@@ -220,12 +220,20 @@ Plain facts about each step, in order. Newest at the bottom.
 - **New words:** Markdown (simple text formatting, such as | for table columns).
 - **Where it lives:** `src/components/Markdown.tsx` · `src/server/agent.ts`.
 
+## 28. Put the app online with Vercel
+
+- **What:** The app is live at https://career-coaching-chatbot-six.vercel.app.
+- **Why:** The brief asks for a live Vercel link.
+- **How it works:** Vercel was only allowed to see the Week 3 repo, so creating the project first failed. After the Week 7 repo was added to Vercel's GitHub access, the project "career-coaching-chatbot" was created with the 4 settings (no database password) and built from `main` in about 1 minute. Every merge to `main` now updates the live site. The 10 evals were run against the live site: 10 of 10 passed, after widening one check that didn't recognise a polite refusal ("I'm here to help with career-related questions").
+- **New words:** deploy (put a version of the app online) · environment variables (private settings Vercel gives the app, such as keys).
+- **Where it lives:** Vercel project `career-coaching-chatbot` · `README.md` and `SUBMISSION.md` (live link) · `evals/results.md`.
+
 ---
 
 ## Next steps
 
 | Step | Who |
 | --- | --- |
-| Merge pull request #1 | Barbara |
-| Import the repo in Vercel and add the settings | Barbara, with Claude guiding |
-| Test the live app, Supabase diagram screenshot | Claude and Barbara |
+| Supabase diagram screenshot (Schema Visualizer) | Barbara or Claude |
+| Write "What I Did" and "What I Learned" in SUBMISSION.md | Barbara only |
+| Email Morgan the GitHub and Vercel links | Barbara |
