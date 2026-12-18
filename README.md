@@ -5,7 +5,7 @@
 - Live app: https://career-coaching-chatbot-six.vercel.app
 - Requirements (PRD): Notion page "Week 7 · Career Coaching Chatbot (O*NET)"
 - Dataset (the agent's brain): [dataset/](dataset/README.md)
-- Database diagram: [docs/database-diagram.md](docs/database-diagram.md)
+- Database diagram: [docs/supabase-schema.svg](docs/supabase-schema.svg) (from Supabase Schema Visualizer) and [docs/database-diagram.md](docs/database-diagram.md) (key links)
 - AI evals: [evals/](evals/cases.json)
 - Build log (plain-language steps): [docs/build-log.md](docs/build-log.md)
 - Submission: [SUBMISSION.md](SUBMISSION.md)

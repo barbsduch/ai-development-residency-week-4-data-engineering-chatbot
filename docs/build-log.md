@@ -228,12 +228,19 @@ Plain facts about each step, in order. Newest at the bottom.
 - **New words:** deploy (put a version of the app online) · environment variables (private settings Vercel gives the app, such as keys).
 - **Where it lives:** Vercel project `career-coaching-chatbot` · `README.md` and `SUBMISSION.md` (live link) · `evals/results.md`.
 
+## 29. Added the Supabase database diagram
+
+- **What:** The database diagram exported from Supabase's Schema Visualizer, saved in the repo.
+- **Why:** The brief lists "your database architecture diagram from Supabase" as a deliverable.
+- **How it works:** In the Supabase project "career-coach", Database → Schema Visualizer → Auto layout → Export → Download as SVG. It shows all 50 tables in the public schema, their columns and the links between them.
+- **New words:** SVG (a picture format that stays sharp at any zoom) · schema visualizer (Supabase's tool that draws the database).
+- **Where it lives:** `docs/supabase-schema.svg`.
+
 ---
 
 ## Next steps
 
 | Step | Who |
 | --- | --- |
-| Supabase diagram screenshot (Schema Visualizer) | Barbara or Claude |
 | Write "What I Did" and "What I Learned" in SUBMISSION.md | Barbara only |
 | Email Morgan the GitHub and Vercel links | Barbara |
