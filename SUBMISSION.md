@@ -10,7 +10,7 @@ Barbara Duchnowska · AI Development Residency (Premium)
 ## Documents
 
 - PRD (Notion): Week 7 · Career Coaching Chatbot (O*NET), https://app.notion.com/p/43a2851d587281198453cc59f684e5de
-- Database diagram: [docs/database-diagram.md](docs/database-diagram.md)
+- Database diagram from Supabase: [docs/supabase-schema.svg](docs/supabase-schema.svg) (all 50 tables and 63 links, read from the live Supabase database) (also [docs/database-diagram.md](docs/database-diagram.md), key links only)
 - Dataset files (the agent's brain): [dataset/](dataset/README.md)
 - AI evals: [evals/](evals/cases.json)
 - Other documents: _to add_
