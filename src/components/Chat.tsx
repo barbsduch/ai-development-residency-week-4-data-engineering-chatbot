@@ -215,8 +215,10 @@ export function Chat() {
             Send
           </Button>
         </Container>
-        <Container maxWidth="md">
-          <Typography variant="caption" component="p" sx={{ mt: 1, color: "text.secondary" }}>
+      </Box>
+      <Box component="footer">
+        <Container maxWidth="md" sx={{ pb: 2 }}>
+          <Typography variant="caption" component="p" sx={{ color: "text.secondary" }}>
             This site includes information from the{" "}
             <Link href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener noreferrer">
               O*NET 31.1 Database
