@@ -7,3 +7,4 @@
 - The chatbot must answer only from O*NET tool results (closed RAG).
 - `SUBMISSION.md` "What I Did" and "What I Learned" are written by Barbara, never by AI.
 - Plain, short language. Spell out abbreviations.
+- After each build step, add an entry to `docs/build-log.md` (What, Why, How it works, New words, Where it lives) and copy it to the "How we built it" toggle on the Notion PRD page. Facts only.

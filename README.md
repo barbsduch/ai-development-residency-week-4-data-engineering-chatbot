@@ -5,6 +5,7 @@
 - Live app: _added after the first Vercel deploy_
 - PRD (requirements): Notion page "Week 4 · Career Coach Chatbot (O*NET)"
 - Database diagram: [docs/database-diagram.md](docs/database-diagram.md)
+- Build log (plain-language steps): [docs/build-log.md](docs/build-log.md)
 - Submission: [SUBMISSION.md](SUBMISSION.md)
 
 ## How it works
