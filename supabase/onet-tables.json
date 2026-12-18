@@ -2,6 +2,7 @@
   {
     "table": "content_model_reference",
     "file": "content_model_reference.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 3006,
     "columns": [
       {
@@ -24,6 +25,7 @@
   {
     "table": "job_zone_reference",
     "file": "job_zone_reference.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 4,
     "columns": [
       {
@@ -66,6 +68,7 @@
   {
     "table": "occupation_data",
     "file": "occupation_data.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 1016,
     "columns": [
       {
@@ -88,6 +91,7 @@
   {
     "table": "scales_reference",
     "file": "scales_reference.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 33,
     "columns": [
       {
@@ -115,6 +119,7 @@
   {
     "table": "abilities",
     "file": "abilities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 94640,
     "columns": [
       {
@@ -197,6 +202,7 @@
   {
     "table": "abilities_to_work_activities",
     "file": "abilities_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 381,
     "columns": [
       {
@@ -224,6 +230,7 @@
   {
     "table": "abilities_to_work_context",
     "file": "abilities_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 139,
     "columns": [
       {
@@ -249,8 +256,140 @@
     ]
   },
   {
+    "table": "bls_projections",
+    "file": "bls_projections.csv",
+    "dir": "dataset/bls",
+    "rows": 831,
+    "columns": [
+      {
+        "csv": "SOC Code",
+        "name": "soc_code",
+        "skip": false
+      },
+      {
+        "csv": "Occupation Title",
+        "name": "occupation_title",
+        "skip": false
+      },
+      {
+        "csv": "Employment 2025 Thousands",
+        "name": "employment_2025_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Employment 2035 Thousands",
+        "name": "employment_2035_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Employment Change 2025-35 Thousands",
+        "name": "employment_change_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Employment Change 2025-35 Percent",
+        "name": "employment_change_percent",
+        "skip": false
+      },
+      {
+        "csv": "Annual Openings 2025-35 Thousands",
+        "name": "annual_openings_thousands",
+        "skip": false
+      },
+      {
+        "csv": "Median Annual Wage 2025",
+        "name": "median_annual_wage_2025",
+        "skip": false
+      },
+      {
+        "csv": "Typical Education For Entry",
+        "name": "typical_education_for_entry",
+        "skip": false
+      },
+      {
+        "csv": "Work Experience Needed",
+        "name": "work_experience_needed",
+        "skip": false
+      },
+      {
+        "csv": "On The Job Training",
+        "name": "on_the_job_training",
+        "skip": false
+      }
+    ]
+  },
+  {
+    "table": "bls_wages",
+    "file": "bls_wages.csv",
+    "dir": "dataset/bls",
+    "rows": 830,
+    "columns": [
+      {
+        "csv": "SOC Code",
+        "name": "soc_code",
+        "skip": false
+      },
+      {
+        "csv": "Occupation Title",
+        "name": "occupation_title",
+        "skip": false
+      },
+      {
+        "csv": "Employment",
+        "name": "employment",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 10th Percentile",
+        "name": "annual_wage_10th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 25th Percentile",
+        "name": "annual_wage_25th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Median Wage",
+        "name": "annual_median_wage",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 75th Percentile",
+        "name": "annual_wage_75th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Wage 90th Percentile",
+        "name": "annual_wage_90th_percentile",
+        "skip": false
+      },
+      {
+        "csv": "Annual Mean Wage",
+        "name": "annual_mean_wage",
+        "skip": false
+      },
+      {
+        "csv": "Hourly Median Wage",
+        "name": "hourly_median_wage",
+        "skip": false
+      },
+      {
+        "csv": "Wage Basis",
+        "name": "wage_basis",
+        "skip": false
+      },
+      {
+        "csv": "Wage Note",
+        "name": "wage_note",
+        "skip": false
+      }
+    ]
+  },
+  {
     "table": "career_interest_type_keywords",
     "file": "career_interest_type_keywords.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 75,
     "columns": [
       {
@@ -278,6 +417,7 @@
   {
     "table": "career_interest_types",
     "file": "career_interest_types.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 8307,
     "columns": [
       {
@@ -330,6 +470,7 @@
   {
     "table": "career_interest_types_to_knowledge",
     "file": "career_interest_types_to_knowledge.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 36,
     "columns": [
       {
@@ -357,6 +498,7 @@
   {
     "table": "education",
     "file": "education.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 11495,
     "columns": [
       {
@@ -439,6 +581,7 @@
   {
     "table": "education_categories",
     "file": "education_categories.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 24,
     "columns": [
       {
@@ -476,6 +619,7 @@
   {
     "table": "emerging_tasks",
     "file": "emerging_tasks.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 338,
     "columns": [
       {
@@ -523,6 +667,7 @@
   {
     "table": "essential_skills",
     "file": "essential_skills.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 18200,
     "columns": [
       {
@@ -605,6 +750,7 @@
   {
     "table": "essential_skills_to_work_activities",
     "file": "essential_skills_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 110,
     "columns": [
       {
@@ -632,6 +778,7 @@
   {
     "table": "essential_skills_to_work_context",
     "file": "essential_skills_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 39,
     "columns": [
       {
@@ -659,6 +806,7 @@
   {
     "table": "gwas_to_iwas",
     "file": "gwas_to_iwas.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 332,
     "columns": [
       {
@@ -686,6 +834,7 @@
   {
     "table": "gwas_to_iwas_to_dwas",
     "file": "gwas_to_iwas_to_dwas.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 2087,
     "columns": [
       {
@@ -723,6 +872,7 @@
   {
     "table": "interests_illustrative_activities",
     "file": "interests_illustrative_activities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 188,
     "columns": [
       {
@@ -750,6 +900,7 @@
   {
     "table": "interests_illustrative_occupations",
     "file": "interests_illustrative_occupations.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 186,
     "columns": [
       {
@@ -782,6 +933,7 @@
   {
     "table": "job_titles",
     "file": "job_titles.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 54295,
     "columns": [
       {
@@ -814,6 +966,7 @@
   {
     "table": "job_zones",
     "file": "job_zones.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 923,
     "columns": [
       {
@@ -846,6 +999,7 @@
   {
     "table": "knowledge",
     "file": "knowledge.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 60060,
     "columns": [
       {
@@ -928,6 +1082,7 @@
   {
     "table": "level_scale_anchors",
     "file": "level_scale_anchors.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 483,
     "columns": [
       {
@@ -965,6 +1120,7 @@
   {
     "table": "occupation_level_metadata",
     "file": "occupation_level_metadata.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 32280,
     "columns": [
       {
@@ -1007,6 +1163,7 @@
   {
     "table": "related_occupations",
     "file": "related_occupations.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 18460,
     "columns": [
       {
@@ -1044,6 +1201,7 @@
   {
     "table": "sample_of_reported_titles",
     "file": "sample_of_reported_titles.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 8189,
     "columns": [
       {
@@ -1071,6 +1229,7 @@
   {
     "table": "software_skills",
     "file": "software_skills.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 31821,
     "columns": [
       {
@@ -1113,6 +1272,7 @@
   {
     "table": "specific_interest_areas",
     "file": "specific_interest_areas.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 73062,
     "columns": [
       {
@@ -1165,6 +1325,7 @@
   {
     "table": "specific_interest_areas_to_career_interest_types",
     "file": "specific_interest_areas_to_career_interest_types.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 53,
     "columns": [
       {
@@ -1192,6 +1353,7 @@
   {
     "table": "specific_interest_areas_to_knowledge",
     "file": "specific_interest_areas_to_knowledge.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 34,
     "columns": [
       {
@@ -1219,6 +1381,7 @@
   {
     "table": "survey_booklet_locations",
     "file": "survey_booklet_locations.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 211,
     "columns": [
       {
@@ -1251,6 +1414,7 @@
   {
     "table": "task_categories",
     "file": "task_categories.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 7,
     "columns": [
       {
@@ -1278,6 +1442,7 @@
   {
     "table": "task_ratings",
     "file": "task_ratings.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 165780,
     "columns": [
       {
@@ -1360,6 +1525,7 @@
   {
     "table": "task_statements",
     "file": "task_statements.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 18838,
     "columns": [
       {
@@ -1407,6 +1573,7 @@
   {
     "table": "tasks_to_dwas",
     "file": "tasks_to_dwas.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 24087,
     "columns": [
       {
@@ -1454,6 +1621,7 @@
   {
     "table": "training_and_experience",
     "file": "training_and_experience.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 26812,
     "columns": [
       {
@@ -1536,6 +1704,7 @@
   {
     "table": "training_and_experience_categories",
     "file": "training_and_experience_categories.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 29,
     "columns": [
       {
@@ -1573,6 +1742,7 @@
   {
     "table": "transferable_skills",
     "file": "transferable_skills.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 45500,
     "columns": [
       {
@@ -1655,6 +1825,7 @@
   {
     "table": "transferable_skills_to_work_activities",
     "file": "transferable_skills_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 122,
     "columns": [
       {
@@ -1682,6 +1853,7 @@
   {
     "table": "transferable_skills_to_work_context",
     "file": "transferable_skills_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 57,
     "columns": [
       {
@@ -1709,6 +1881,7 @@
   {
     "table": "work_activities",
     "file": "work_activities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 74702,
     "columns": [
       {
@@ -1791,6 +1964,7 @@
   {
     "table": "work_context",
     "file": "work_context.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 305389,
     "columns": [
       {
@@ -1878,6 +2052,7 @@
   {
     "table": "work_context_categories",
     "file": "work_context_categories.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 281,
     "columns": [
       {
@@ -1915,6 +2090,7 @@
   {
     "table": "work_styles",
     "file": "work_styles.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 37422,
     "columns": [
       {
@@ -1967,6 +2143,7 @@
   {
     "table": "work_styles_to_work_activities",
     "file": "work_styles_to_work_activities.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 303,
     "columns": [
       {
@@ -1994,6 +2171,7 @@
   {
     "table": "work_styles_to_work_context",
     "file": "work_styles_to_work_context.csv",
+    "dir": "data/db_31_1_csv",
     "rows": 266,
     "columns": [
       {

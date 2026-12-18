@@ -11,7 +11,9 @@
     "data:download": "node scripts/download-onet.mjs",
     "data:schema": "node scripts/generate-schema.mjs",
     "data:import": "node --env-file=.env.local scripts/import-onet.mjs",
-    "data:diagram": "node scripts/generate-diagram.mjs"
+    "data:diagram": "node scripts/generate-diagram.mjs",
+    "data:bls": "node scripts/convert-bls.mjs",
+    "eval": "node scripts/run-evals.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -35,6 +37,7 @@
     "csv-parse": "^6",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "exceljs": "^4.4.0",
     "pg": "^8",
     "pg-copy-streams": "^7",
     "typescript": "^5"

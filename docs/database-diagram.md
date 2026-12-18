@@ -36,6 +36,14 @@ erDiagram
     text abilities_element_id FK
     text work_context_element_id FK
   }
+  bls_projections {
+    bigint id PK
+    text soc_code FK
+  }
+  bls_wages {
+    bigint id PK
+    text soc_code FK
+  }
   career_interest_type_keywords {
     bigint id PK
     text element_id FK
@@ -261,6 +269,7 @@ erDiagram
   career_search {
     text onetsoc_code PK
     text title
+    integer job_zone
   }
   occupation_data ||--o{ abilities : "onetsoc_code"
   content_model_reference ||--o{ abilities : "element_id"

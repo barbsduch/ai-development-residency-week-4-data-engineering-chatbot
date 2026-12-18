@@ -1,4 +1,4 @@
-// Loads all O*NET tables into Supabase.
+// Loads all O*NET tables and the 2 BLS tables (pay, job outlook) into Supabase.
 // Needs DATABASE_URL in .env.local (Supabase > Connect > Session pooler). Never commit it.
 // Run: npm run data:import   (safe to run again: it empties the tables and reloads them)
 import { readFileSync } from "node:fs";
@@ -34,7 +34,7 @@ async function copyTable(client, t) {
       done(null, keep.map((i) => csvField(record[i])).join(",") + "\n");
     },
   });
-  await pipeline(readCsv(t.file), toCsv, sink);
+  await pipeline(readCsv(t.file, t.dir), toCsv, sink);
 }
 
 async function main() {
@@ -57,14 +57,35 @@ async function main() {
 
     console.log("Building the career search index...");
     await client.query(`
-      insert into public.career_search (onetsoc_code, title, description, other_titles, tasks)
+      insert into public.career_search (
+        onetsoc_code, title, description, other_titles, tasks, job_zone,
+        median_annual_wage, median_hourly_wage, growth_percent_2025_35, annual_openings_thousands, typical_education,
+        realistic, investigative, artistic, social, enterprising, conventional)
       select o.onetsoc_code, o.title, o.description,
         coalesce((select string_agg(distinct t, ' | ') from (
           select job_title as t from public.job_titles j where j.onetsoc_code = o.onetsoc_code
           union select reported_job_title from public.sample_of_reported_titles r where r.onetsoc_code = o.onetsoc_code
         ) x), ''),
-        coalesce((select string_agg(task, ' ') from public.task_statements s where s.onetsoc_code = o.onetsoc_code), '')
-      from public.occupation_data o`);
+        coalesce((select string_agg(task, ' ') from public.task_statements s where s.onetsoc_code = o.onetsoc_code), ''),
+        (select job_zone from public.job_zones z where z.onetsoc_code = o.onetsoc_code limit 1),
+        w.annual_median_wage, w.hourly_median_wage,
+        p.employment_change_percent, p.annual_openings_thousands, p.typical_education_for_entry,
+        max(i.data_value) filter (where i.element_name = 'Realistic'),
+        max(i.data_value) filter (where i.element_name = 'Investigative'),
+        max(i.data_value) filter (where i.element_name = 'Artistic'),
+        max(i.data_value) filter (where i.element_name = 'Social'),
+        max(i.data_value) filter (where i.element_name = 'Enterprising'),
+        max(i.data_value) filter (where i.element_name = 'Conventional')
+      from public.occupation_data o
+      left join public.bls_wages w on w.soc_code = left(o.onetsoc_code, 7)
+      left join public.bls_projections p on p.soc_code = left(o.onetsoc_code, 7)
+      left join public.career_interest_types i on i.onetsoc_code = o.onetsoc_code and i.scale_id = 'OI'
+      group by o.onetsoc_code, o.title, o.description, w.annual_median_wage, w.hourly_median_wage,
+        p.employment_change_percent, p.annual_openings_thousands, p.typical_education_for_entry`);
+    const { rows: cover } = await client.query(
+      "select count(*)::int as careers, count(median_annual_wage)::int as with_pay, count(growth_percent_2025_35)::int as with_outlook from public.career_search",
+    );
+    console.log(`career_search: ${cover[0].careers} careers, ${cover[0].with_pay} with pay, ${cover[0].with_outlook} with outlook`);
     await client.query("analyze");
 
     const { rows } = await client.query(
