@@ -244,3 +244,43 @@ Plain facts about each step, in order. Newest at the bottom.
 | --- | --- |
 | Write "What I Did" and "What I Learned" in SUBMISSION.md | Barbara only |
 | Email Morgan the GitHub and Vercel links | Barbara |
+
+## Pip redesign
+
+- **What** — Added Pip, an illustrated career coach, suggested questions, sources, copy, stop and retry controls.
+- **Why** — Make it easier to start a question, read the evidence and start over.
+- **How it works** — The page keeps only the current conversation in memory. New chat and reload both clear it. The existing chat API still retrieves official U.S. career data.
+- **New words** — In memory means the page keeps messages only while it is open.
+- **Where it lives** — The artwork is in public. Chat, Conversation and useChat are in src/components.
+
+## Guided questions and dictation
+
+- **What** — Four quick actions now ask for interests, a field, a pay goal or experience. Each offers examples and an “I’m not sure” path.
+- **Why** — People can use their own details and speak instead of typing.
+- **How it works** — The microphone uses the browser’s local English speech recognition. The user can edit the text before sending. Unsupported browsers show a keyboard dictation tip.
+- **New words** — A language pack lets the browser recognize speech on the device.
+- **Where it lives** — Chat, starters and useDictation in src/components.
+
+## Answer formatting
+
+- **What** — Pip uses short sections, lists and compact comparison tables.
+- **Why** — Readers can scan the key differences between careers on a phone.
+- **How it works** — React Markdown formats replies and keeps navigation in the separate O*NET sources section.
+- **New words** — Markdown uses plain text symbols to mark headings, lists and emphasis.
+- **Where it lives** — src/components/Markdown.tsx, Markdown.module.css and src/server/agent.ts.
+
+## Light and dark themes
+
+- **What** — The sun and moon button switches the welcome screen, chat, tables and dialogs between two themes.
+- **Why** — People can choose a comfortable reading background without leaving the conversation.
+- **How it works** — Pip starts with the device setting. The browser remembers the chosen theme without saving chats.
+- **New words** — A color scheme is a set of colors used together across the page.
+- **Where it lives** — Providers, Chat, the component styles, app layout and public/night.svg.
+
+## Reload welcome
+
+- **What** — Pip floats above three loading dots when the page opens or reloads.
+- **Why** — Give visitors a familiar welcome while the chat starts.
+- **How it works** — The loading screen fades after the chat mounts, using the selected theme. Reduced motion skips the animation.
+- **New words** — Mounting means React has placed a component on the page.
+- **Where it lives** — WelcomeLoader.tsx and WelcomeLoader.module.css in src/components.
