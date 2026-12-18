@@ -80,7 +80,7 @@ Plain facts about each step, in order. Newest at the bottom.
 
 - **What:** The Career Coach: an AI model that can call three tools.
 - **Why:** The brief asks us to decide how AI agents work and connect them through OpenRouter.
-- **How it works:** The AI can't answer from memory. It calls `search_careers`, `get_career` or `get_related_careers`, which read O*NET in Supabase, and it writes the answer only from what they return. If nothing is found, it says "I don't have that in my O*NET data". The default model is `anthropic/claude-haiku-5.5` (low cost, can use tools), and it can be changed with a setting.
+- **How it works:** The AI can't answer from memory. It calls `search_careers`, `get_career` or `get_related_careers`, which read O*NET in Supabase, and it writes the answer only from what they return. If nothing is found, it says "I don't have that in my O*NET data". The default model is `openai/gpt-oss-120b` (Barbara's choice: low cost, can use tools), and it can be changed with a setting.
 - **New words:** agent (an AI that can take steps, such as calling tools) · tool (a function the AI may ask the app to run) · OpenRouter (one service that connects to many AI models).
 - **Where it lives:** `src/lib/agent.ts` (rules and tool loop) · `src/lib/onet.ts` (database lookups).
 
@@ -188,14 +188,44 @@ Plain facts about each step, in order. Newest at the bottom.
 - **New words:** README (the first page people see in a repo).
 - **Where it lives:** `README.md`.
 
+## 24. Loaded the data into Supabase
+
+- **What:** Loaded all 47 O*NET tables and the 2 BLS tables into the new Supabase project "career-coach".
+- **Why:** The bot can only answer once the data is in the online database.
+- **How it works:** Barbara created the project and put the keys in `.env.local`. The importer loaded 1,121,763 rows in about 2 minutes, and every table's row count matched its file. `career_search` has 1,016 careers: 956 with pay, 962 with outlook. The database uses 255 MB of the free plan's 500 MB.
+- **New words:** session pooler (Supabase's shared door into the database that works on normal home internet) · percent-encode (writing special characters in a web address as codes like %40, so they don't break it).
+- **Where it lives:** Supabase project `career-coach` · `scripts/import-onet.mjs`.
+
+## 25. Ran the AI evals and fixed what failed
+
+- **What:** Ran the 10 eval questions against the real bot. First run: 7 of 10 passed. After fixes: 10 of 10.
+- **Why:** To prove the bot follows its rules before it goes live.
+- **How it works:** 3 failures, 3 fixes. (1) The "dragon trainer" answer suggested 2 real-sounding careers with wrong, made-up codes. (2) The animals question used up all its lookups and gave an empty answer. (3) The pizza answer was a good refusal, but the check didn't recognise its wording. The eval now also checks every code in every answer against the real O*NET list.
+- **New words:** hallucination (when an AI states something that isn't true, as if it were a fact).
+- **Where it lives:** `evals/results.md` (every question, answer and check).
+
+## 26. Added a guard against invented careers
+
+- **What:** The server checks every O*NET code in an answer before showing it.
+- **Why:** Fix (1) from the evals: the AI must never show a career code it didn't get from the data.
+- **How it works:** The server remembers every code the tools returned. If the answer has a code that wasn't returned, it asks the AI once to rewrite using only the tool results. If it still does it, the code is replaced with "code not checked". The answer is also forced to finish when lookups run out, and stray citation marks are removed.
+- **New words:** guard (an automatic check that stops a known mistake).
+- **Where it lives:** `src/server/agent.ts`.
+
+## 27. Showed tables in answers and set the model
+
+- **What:** Answers can now show tables, and the default model is `openai/gpt-oss-120b`.
+- **Why:** The bot sometimes answers with a comparison table. Barbara chose this model, and it is the one the evals tested.
+- **How it works:** The chat page draws Markdown tables as MUI tables that scroll sideways on phones. The model can still be changed with the `OPENROUTER_MODEL` setting.
+- **New words:** Markdown (simple text formatting, such as | for table columns).
+- **Where it lives:** `src/components/Markdown.tsx` · `src/server/agent.ts`.
+
 ---
 
 ## Next steps
 
 | Step | Who |
 | --- | --- |
-| Create the Supabase project and the OpenRouter key, fill in `.env.local` | Barbara |
-| Load the data, run the evals, fix what fails | Claude |
 | Merge pull request #1 | Barbara |
 | Import the repo in Vercel and add the settings | Barbara, with Claude guiding |
 | Test the live app, Supabase diagram screenshot | Claude and Barbara |

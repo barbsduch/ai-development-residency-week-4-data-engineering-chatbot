@@ -7,14 +7,16 @@ export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type Source = { code: string; title: string };
 export type AgentEvent = { type: "status"; text: string };
 
-const MODEL = process.env.OPENROUTER_MODEL || "anthropic/claude-haiku-5.5";
+const MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b";
 const MAX_TOOL_ROUNDS = 6;
+const CODE_RE = /\b\d{2}-\d{4}\.\d{2}\b/g;
 
 export const SYSTEM_PROMPT = `You are Career Coach, a warm, encouraging career coach for people exploring jobs in the United States.
 
 Closed data rules (most important):
 - Answer ONLY from the results of your tools. They read the O*NET 31.1 database (U.S. Department of Labor) and two U.S. Bureau of Labor Statistics (BLS) tables for pay (May 2025) and job outlook (2025-35).
 - Never use your own general knowledge, the internet or guesses for career facts: tasks, skills, knowledge, education, experience, pay, outlook or numbers.
+- Only mention careers and O*NET codes that appeared in your tool results in this conversation. Never write a code from memory. To suggest a career you have not looked up, search for it first.
 - If the tools return nothing that answers the question, say clearly: "I don't have that in my O*NET data." Then offer something you can help with.
 - Only talk about careers, work, skills, education and training. If asked about anything else, kindly say it is outside what you can help with, and steer back to careers.
 - Pay and outlook are national U.S. figures. Say so. You have no data for other countries, cities or specific employers.
@@ -23,7 +25,8 @@ How to coach:
 - If the question is vague (for example "what job should I do?"), ask 1 or 2 short clarifying questions first: what they enjoy, how much training they want, pay hopes. Do not search yet.
 - To find careers from words, call search_careers with 1 to 4 key words. Try 2 or 3 different searches if the first is weak.
 - To match interests, map what the person enjoys to O*NET's six interest areas (realistic = hands-on, investigative = ideas and science, artistic = creating, social = helping people, enterprising = leading and selling, conventional = organising data) and call filter_careers. Use its filters for education level (job zone) and minimum pay too.
-- Before describing a career, call get_career with its O*NET code.
+- Before describing a career, call get_career with its O*NET code. To compare or suggest several careers, call get_career for up to 3 of them in the same turn (parallel tool calls), not one after another.
+- Keep it quick: at most 4 rounds of tool calls, then answer with what you found.
 - Suggest 2 or 3 related careers when it helps (get_related_careers or the related list in get_career).
 
 How to answer:
@@ -194,17 +197,45 @@ export async function answer(
   const messages: ApiMessage[] = [{ role: "system", content: SYSTEM_PROMPT }, ...history];
   const sources = new Map<string, string>();
   const tools: ToolUse[] = [];
+  const seenCodes = new Set<string>();
+  const unverified = (text: string) => [...new Set(text.match(CODE_RE) ?? [])].filter((c) => !seenCodes.has(c));
   const done = (reply: string | null | undefined) => ({
-    reply: reply?.trim() || "I don't have that in my O*NET data.",
+    // Some models add citation marks like 【get_career】: remove them.
+    reply: reply?.replace(/【[^】]*】/g, "").trim() || "I don't have that in my O*NET data.",
     sources: [...sources].map(([code, title]) => ({ code, title })),
     tools,
   });
+
+  // Guard: if the answer names O*NET codes that no tool returned, ask the model once to fix it.
+  let checked = false;
+  const finish = async (content: string | null | undefined) => {
+    const bad = unverified(content ?? "");
+    if (bad.length && !checked) {
+      checked = true;
+      emit({ type: "status", text: "Double-checking the careers against O*NET" });
+      messages.push({ role: "assistant", content: content ?? "" });
+      messages.push({
+        role: "user",
+        content: `[Automatic check] Your answer mentions O*NET codes that no tool returned: ${bad.join(", ")}. Rewrite the answer using only careers and codes from your tool results. Search first if you want to suggest another career.`,
+      });
+      return null; // continue the loop
+    }
+    if (bad.length) {
+      // Still unverified after one retry: remove the codes rather than show invented ones.
+      return done((content ?? "").replace(CODE_RE, (c) => (seenCodes.has(c) ? c : "code not checked")));
+    }
+    return done(content);
+  };
 
   emit({ type: "status", text: "Thinking about your question" });
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     const message = await callModel(messages, true);
     const calls = message.tool_calls ?? [];
-    if (!calls.length) return done(message.content);
+    if (!calls.length) {
+      const result = await finish(message.content);
+      if (result) return result;
+      continue;
+    }
     messages.push({ role: "assistant", content: message.content ?? null, tool_calls: calls });
     for (const c of calls) {
       try {
@@ -214,6 +245,7 @@ export async function answer(
       }
     }
     const results = await Promise.all(calls.slice(0, 5).map((c) => runTool(c, sources, emit)));
+    for (const r of results) for (const c of JSON.stringify(r).match(CODE_RE) ?? []) seenCodes.add(c);
     calls.forEach((call, i) =>
       messages.push({
         role: "tool",
@@ -221,9 +253,14 @@ export async function answer(
         content: JSON.stringify(i < 5 ? results[i] : { error: "Too many tool calls at once." }),
       }),
     );
-    emit({ type: "status", text: "Writing your answer" });
   }
   // Out of tool rounds: ask for a final answer from what was found so far, without tools.
+  emit({ type: "status", text: "Writing your answer" });
+  messages.push({
+    role: "user",
+    content: "[Automatic note] No more lookups. Write your answer now, using only the tool results above.",
+  });
   const final = await callModel(messages, false);
-  return done(final.content);
+  checked = true;
+  return (await finish(final.content)) ?? done(final.content);
 }

@@ -1,7 +1,12 @@
-// A small, safe Markdown renderer for the bot's answers: headings, bullet and numbered lists, bold.
+// A small, safe Markdown renderer for the bot's answers: headings, lists, tables, bold.
 // It builds React elements only (no raw HTML), so answer text can never inject code.
 import { Fragment, type ReactNode } from "react";
 import Box from "@mui/material/Box";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 
 function inline(text: string): ReactNode[] {
@@ -14,7 +19,15 @@ function inline(text: string): ReactNode[] {
   );
 }
 
-type Block = { kind: "p" | "h" | "ul" | "ol"; lines: string[] };
+type Block = { kind: "p" | "h" | "ul" | "ol" | "table"; lines: string[] };
+
+const cells = (line: string) =>
+  line
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split("|")
+    .map((c) => c.trim());
+const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 
 function toBlocks(text: string): Block[] {
   const blocks: Block[] = [];
@@ -28,6 +41,12 @@ function toBlocks(text: string): Block[] {
     const numbered = line.match(/^\s*\d+[.)]\s+(.*)$/);
     const heading = line.match(/^#{1,6}\s+(.*)$/);
     const last = blocks[blocks.length - 1];
+    if (/^\s*-{3,}\s*$/.test(line)) continue; // horizontal rule
+    if (line.trim().startsWith("|")) {
+      if (last?.kind === "table") last.lines.push(line);
+      else blocks.push({ kind: "table", lines: [line] });
+      continue;
+    }
     if (heading) blocks.push({ kind: "h", lines: [heading[1]] });
     else if (bullet) {
       if (last?.kind === "ul") last.lines.push(bullet[1]);
@@ -52,6 +71,34 @@ export function Markdown({ text }: { text: string }) {
               {inline(b.lines[0].replace(/\*\*/g, ""))}
             </Typography>
           );
+        if (b.kind === "table") {
+          const rows = b.lines.filter((l) => !isDivider(l)).map(cells);
+          const [head, ...body] = rows;
+          return (
+            <Box key={i} sx={{ overflowX: "auto", my: 1.5 }}>
+              <Table size="small">
+                <TableHead>
+                  <TableRow>
+                    {head.map((c, j) => (
+                      <TableCell key={j} sx={{ fontWeight: 700 }}>
+                        {inline(c)}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {body.map((r, j) => (
+                    <TableRow key={j}>
+                      {r.map((c, k) => (
+                        <TableCell key={k}>{inline(c)}</TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Box>
+          );
+        }
         if (b.kind === "ul" || b.kind === "ol")
           return (
             <Box key={i} component={b.kind} sx={{ pl: 3, my: 1 }}>

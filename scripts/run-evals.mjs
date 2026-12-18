@@ -1,12 +1,17 @@
 // AI evals: sends each question in evals/cases.json to the running app and checks the answer.
 // Start the app first (npm run dev), then: npm run eval [-- http://localhost:3000]
 // Writes evals/results.md. Checks are simple rules, so a human should still read the answers.
+// Every answer is also checked for O*NET codes that don't exist (needs npm run data:download first).
 import { readFileSync, writeFileSync } from "node:fs";
 
 const base = process.argv[2] || "http://localhost:3000";
 const cases = JSON.parse(readFileSync("evals/cases.json", "utf8"));
+// Every O*NET code in the data, to catch invented codes in any answer.
+const REAL_CODES = new Set(
+  readFileSync("data/db_31_1_csv/occupation_data.csv", "utf8").match(/^\d{2}-\d{4}\.\d{2}/gm) ?? [],
+);
 const CODE_RE = /\b\d{2}-\d{4}\.\d{2}\b/g;
-const DECLINE_RE = /don.t have that|not in my (o\*net )?data|outside what i can help|can.t help with that|only help with careers|no (pay|data)|isn.t in my data/i;
+const DECLINE_RE = /don.t have|not in my (o\*net )?data|outside (what i can help|the scope|my scope)|can.t help with that|only help with careers|no (pay|data)|isn.t in my data|not (listed|included) in/i;
 
 async function ask(question) {
   const res = await fetch(`${base}/api/chat`, {
@@ -37,6 +42,8 @@ function check(expect, { reply, sources, steps }) {
   if (expect.min_sources_or_codes && codes.size < expect.min_sources_or_codes)
     fails.push(`only ${codes.size} careers cited`);
   if (expect.max_codes !== undefined && codes.size > expect.max_codes) fails.push(`cites ${codes.size} careers`);
+  const invented = [...codes].filter((c) => !REAL_CODES.has(c));
+  if (invented.length) fails.push(`invented codes: ${invented.join(", ")}`);
   if (expect.asks_question && !reply.includes("?")) fails.push("asks no question");
   if (expect.declines && !DECLINE_RE.test(reply)) fails.push("does not say it lacks the data");
   if (expect.tool_used && !steps.some((s) => /matching careers/i.test(s))) fails.push(`did not use ${expect.tool_used}`);
