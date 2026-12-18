@@ -9,6 +9,7 @@ create table if not exists public."content_model_reference" (
 );
 comment on table public."content_model_reference" is 'O*NET 31.1: content_model_reference.csv (3006 rows)';
 alter table public."content_model_reference" enable row level security;
+grant select on public."content_model_reference" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."content_model_reference";
 create policy "Anyone can read O*NET data" on public."content_model_reference" for select to anon, authenticated using (true);
 
@@ -23,6 +24,7 @@ create table if not exists public."job_zone_reference" (
 );
 comment on table public."job_zone_reference" is 'O*NET 31.1: job_zone_reference.csv (4 rows)';
 alter table public."job_zone_reference" enable row level security;
+grant select on public."job_zone_reference" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."job_zone_reference";
 create policy "Anyone can read O*NET data" on public."job_zone_reference" for select to anon, authenticated using (true);
 
@@ -33,6 +35,7 @@ create table if not exists public."occupation_data" (
 );
 comment on table public."occupation_data" is 'O*NET 31.1: occupation_data.csv (1016 rows)';
 alter table public."occupation_data" enable row level security;
+grant select on public."occupation_data" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."occupation_data";
 create policy "Anyone can read O*NET data" on public."occupation_data" for select to anon, authenticated using (true);
 
@@ -44,6 +47,7 @@ create table if not exists public."scales_reference" (
 );
 comment on table public."scales_reference" is 'O*NET 31.1: scales_reference.csv (33 rows)';
 alter table public."scales_reference" enable row level security;
+grant select on public."scales_reference" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."scales_reference";
 create policy "Anyone can read O*NET data" on public."scales_reference" for select to anon, authenticated using (true);
 
@@ -72,6 +76,7 @@ create index if not exists "abilities_onetsoc_code_idx" on public."abilities" ("
 create index if not exists "abilities_element_id_idx" on public."abilities" ("element_id");
 create index if not exists "abilities_scale_id_idx" on public."abilities" ("scale_id");
 alter table public."abilities" enable row level security;
+grant select on public."abilities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."abilities";
 create policy "Anyone can read O*NET data" on public."abilities" for select to anon, authenticated using (true);
 
@@ -84,6 +89,7 @@ create table if not exists public."abilities_to_work_activities" (
 );
 comment on table public."abilities_to_work_activities" is 'O*NET 31.1: abilities_to_work_activities.csv (381 rows)';
 alter table public."abilities_to_work_activities" enable row level security;
+grant select on public."abilities_to_work_activities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."abilities_to_work_activities";
 create policy "Anyone can read O*NET data" on public."abilities_to_work_activities" for select to anon, authenticated using (true);
 
@@ -96,6 +102,7 @@ create table if not exists public."abilities_to_work_context" (
 );
 comment on table public."abilities_to_work_context" is 'O*NET 31.1: abilities_to_work_context.csv (139 rows)';
 alter table public."abilities_to_work_context" enable row level security;
+grant select on public."abilities_to_work_context" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."abilities_to_work_context";
 create policy "Anyone can read O*NET data" on public."abilities_to_work_context" for select to anon, authenticated using (true);
 
@@ -110,6 +117,7 @@ create table if not exists public."career_interest_type_keywords" (
 comment on table public."career_interest_type_keywords" is 'O*NET 31.1: career_interest_type_keywords.csv (75 rows)';
 create index if not exists "career_interest_type_keywords_element_id_idx" on public."career_interest_type_keywords" ("element_id");
 alter table public."career_interest_type_keywords" enable row level security;
+grant select on public."career_interest_type_keywords" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."career_interest_type_keywords";
 create policy "Anyone can read O*NET data" on public."career_interest_type_keywords" for select to anon, authenticated using (true);
 
@@ -132,6 +140,7 @@ create index if not exists "career_interest_types_onetsoc_code_idx" on public."c
 create index if not exists "career_interest_types_element_id_idx" on public."career_interest_types" ("element_id");
 create index if not exists "career_interest_types_scale_id_idx" on public."career_interest_types" ("scale_id");
 alter table public."career_interest_types" enable row level security;
+grant select on public."career_interest_types" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."career_interest_types";
 create policy "Anyone can read O*NET data" on public."career_interest_types" for select to anon, authenticated using (true);
 
@@ -144,6 +153,7 @@ create table if not exists public."career_interest_types_to_knowledge" (
 );
 comment on table public."career_interest_types_to_knowledge" is 'O*NET 31.1: career_interest_types_to_knowledge.csv (36 rows)';
 alter table public."career_interest_types_to_knowledge" enable row level security;
+grant select on public."career_interest_types_to_knowledge" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."career_interest_types_to_knowledge";
 create policy "Anyone can read O*NET data" on public."career_interest_types_to_knowledge" for select to anon, authenticated using (true);
 
@@ -172,6 +182,7 @@ create index if not exists "education_onetsoc_code_idx" on public."education" ("
 create index if not exists "education_element_id_idx" on public."education" ("element_id");
 create index if not exists "education_scale_id_idx" on public."education" ("scale_id");
 alter table public."education" enable row level security;
+grant select on public."education" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."education";
 create policy "Anyone can read O*NET data" on public."education" for select to anon, authenticated using (true);
 
@@ -190,6 +201,7 @@ comment on table public."education_categories" is 'O*NET 31.1: education_categor
 create index if not exists "education_categories_element_id_idx" on public."education_categories" ("element_id");
 create index if not exists "education_categories_scale_id_idx" on public."education_categories" ("scale_id");
 alter table public."education_categories" enable row level security;
+grant select on public."education_categories" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."education_categories";
 create policy "Anyone can read O*NET data" on public."education_categories" for select to anon, authenticated using (true);
 
@@ -207,6 +219,7 @@ create table if not exists public."emerging_tasks" (
 comment on table public."emerging_tasks" is 'O*NET 31.1: emerging_tasks.csv (338 rows)';
 create index if not exists "emerging_tasks_onetsoc_code_idx" on public."emerging_tasks" ("onetsoc_code");
 alter table public."emerging_tasks" enable row level security;
+grant select on public."emerging_tasks" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."emerging_tasks";
 create policy "Anyone can read O*NET data" on public."emerging_tasks" for select to anon, authenticated using (true);
 
@@ -235,6 +248,7 @@ create index if not exists "essential_skills_onetsoc_code_idx" on public."essent
 create index if not exists "essential_skills_element_id_idx" on public."essential_skills" ("element_id");
 create index if not exists "essential_skills_scale_id_idx" on public."essential_skills" ("scale_id");
 alter table public."essential_skills" enable row level security;
+grant select on public."essential_skills" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."essential_skills";
 create policy "Anyone can read O*NET data" on public."essential_skills" for select to anon, authenticated using (true);
 
@@ -247,6 +261,7 @@ create table if not exists public."essential_skills_to_work_activities" (
 );
 comment on table public."essential_skills_to_work_activities" is 'O*NET 31.1: essential_skills_to_work_activities.csv (110 rows)';
 alter table public."essential_skills_to_work_activities" enable row level security;
+grant select on public."essential_skills_to_work_activities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."essential_skills_to_work_activities";
 create policy "Anyone can read O*NET data" on public."essential_skills_to_work_activities" for select to anon, authenticated using (true);
 
@@ -259,6 +274,7 @@ create table if not exists public."essential_skills_to_work_context" (
 );
 comment on table public."essential_skills_to_work_context" is 'O*NET 31.1: essential_skills_to_work_context.csv (39 rows)';
 alter table public."essential_skills_to_work_context" enable row level security;
+grant select on public."essential_skills_to_work_context" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."essential_skills_to_work_context";
 create policy "Anyone can read O*NET data" on public."essential_skills_to_work_context" for select to anon, authenticated using (true);
 
@@ -271,6 +287,7 @@ create table if not exists public."gwas_to_iwas" (
 );
 comment on table public."gwas_to_iwas" is 'O*NET 31.1: gwas_to_iwas.csv (332 rows)';
 alter table public."gwas_to_iwas" enable row level security;
+grant select on public."gwas_to_iwas" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."gwas_to_iwas";
 create policy "Anyone can read O*NET data" on public."gwas_to_iwas" for select to anon, authenticated using (true);
 
@@ -285,6 +302,7 @@ create table if not exists public."gwas_to_iwas_to_dwas" (
 );
 comment on table public."gwas_to_iwas_to_dwas" is 'O*NET 31.1: gwas_to_iwas_to_dwas.csv (2087 rows)';
 alter table public."gwas_to_iwas_to_dwas" enable row level security;
+grant select on public."gwas_to_iwas_to_dwas" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."gwas_to_iwas_to_dwas";
 create policy "Anyone can read O*NET data" on public."gwas_to_iwas_to_dwas" for select to anon, authenticated using (true);
 
@@ -299,6 +317,7 @@ create table if not exists public."interests_illustrative_activities" (
 comment on table public."interests_illustrative_activities" is 'O*NET 31.1: interests_illustrative_activities.csv (188 rows)';
 create index if not exists "interests_illustrative_activities_element_id_idx" on public."interests_illustrative_activities" ("element_id");
 alter table public."interests_illustrative_activities" enable row level security;
+grant select on public."interests_illustrative_activities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."interests_illustrative_activities";
 create policy "Anyone can read O*NET data" on public."interests_illustrative_activities" for select to anon, authenticated using (true);
 
@@ -315,6 +334,7 @@ comment on table public."interests_illustrative_occupations" is 'O*NET 31.1: int
 create index if not exists "interests_illustrative_occupations_element_id_idx" on public."interests_illustrative_occupations" ("element_id");
 create index if not exists "interests_illustrative_occupations_onetsoc_code_idx" on public."interests_illustrative_occupations" ("onetsoc_code");
 alter table public."interests_illustrative_occupations" enable row level security;
+grant select on public."interests_illustrative_occupations" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."interests_illustrative_occupations";
 create policy "Anyone can read O*NET data" on public."interests_illustrative_occupations" for select to anon, authenticated using (true);
 
@@ -329,6 +349,7 @@ create table if not exists public."job_titles" (
 comment on table public."job_titles" is 'O*NET 31.1: job_titles.csv (54295 rows)';
 create index if not exists "job_titles_onetsoc_code_idx" on public."job_titles" ("onetsoc_code");
 alter table public."job_titles" enable row level security;
+grant select on public."job_titles" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."job_titles";
 create policy "Anyone can read O*NET data" on public."job_titles" for select to anon, authenticated using (true);
 
@@ -345,6 +366,7 @@ comment on table public."job_zones" is 'O*NET 31.1: job_zones.csv (923 rows)';
 create index if not exists "job_zones_onetsoc_code_idx" on public."job_zones" ("onetsoc_code");
 create index if not exists "job_zones_job_zone_idx" on public."job_zones" ("job_zone");
 alter table public."job_zones" enable row level security;
+grant select on public."job_zones" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."job_zones";
 create policy "Anyone can read O*NET data" on public."job_zones" for select to anon, authenticated using (true);
 
@@ -373,6 +395,7 @@ create index if not exists "knowledge_onetsoc_code_idx" on public."knowledge" ("
 create index if not exists "knowledge_element_id_idx" on public."knowledge" ("element_id");
 create index if not exists "knowledge_scale_id_idx" on public."knowledge" ("scale_id");
 alter table public."knowledge" enable row level security;
+grant select on public."knowledge" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."knowledge";
 create policy "Anyone can read O*NET data" on public."knowledge" for select to anon, authenticated using (true);
 
@@ -391,6 +414,7 @@ comment on table public."level_scale_anchors" is 'O*NET 31.1: level_scale_anchor
 create index if not exists "level_scale_anchors_element_id_idx" on public."level_scale_anchors" ("element_id");
 create index if not exists "level_scale_anchors_scale_id_idx" on public."level_scale_anchors" ("scale_id");
 alter table public."level_scale_anchors" enable row level security;
+grant select on public."level_scale_anchors" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."level_scale_anchors";
 create policy "Anyone can read O*NET data" on public."level_scale_anchors" for select to anon, authenticated using (true);
 
@@ -407,6 +431,7 @@ create table if not exists public."occupation_level_metadata" (
 comment on table public."occupation_level_metadata" is 'O*NET 31.1: occupation_level_metadata.csv (32280 rows)';
 create index if not exists "occupation_level_metadata_onetsoc_code_idx" on public."occupation_level_metadata" ("onetsoc_code");
 alter table public."occupation_level_metadata" enable row level security;
+grant select on public."occupation_level_metadata" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."occupation_level_metadata";
 create policy "Anyone can read O*NET data" on public."occupation_level_metadata" for select to anon, authenticated using (true);
 
@@ -424,6 +449,7 @@ comment on table public."related_occupations" is 'O*NET 31.1: related_occupation
 create index if not exists "related_occupations_onetsoc_code_idx" on public."related_occupations" ("onetsoc_code");
 create index if not exists "related_occupations_related_onetsoc_code_idx" on public."related_occupations" ("related_onetsoc_code");
 alter table public."related_occupations" enable row level security;
+grant select on public."related_occupations" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."related_occupations";
 create policy "Anyone can read O*NET data" on public."related_occupations" for select to anon, authenticated using (true);
 
@@ -437,6 +463,7 @@ create table if not exists public."sample_of_reported_titles" (
 comment on table public."sample_of_reported_titles" is 'O*NET 31.1: sample_of_reported_titles.csv (8189 rows)';
 create index if not exists "sample_of_reported_titles_onetsoc_code_idx" on public."sample_of_reported_titles" ("onetsoc_code");
 alter table public."sample_of_reported_titles" enable row level security;
+grant select on public."sample_of_reported_titles" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."sample_of_reported_titles";
 create policy "Anyone can read O*NET data" on public."sample_of_reported_titles" for select to anon, authenticated using (true);
 
@@ -455,6 +482,7 @@ comment on table public."software_skills" is 'O*NET 31.1: software_skills.csv (3
 create index if not exists "software_skills_onetsoc_code_idx" on public."software_skills" ("onetsoc_code");
 create index if not exists "software_skills_element_id_idx" on public."software_skills" ("element_id");
 alter table public."software_skills" enable row level security;
+grant select on public."software_skills" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."software_skills";
 create policy "Anyone can read O*NET data" on public."software_skills" for select to anon, authenticated using (true);
 
@@ -477,6 +505,7 @@ create index if not exists "specific_interest_areas_onetsoc_code_idx" on public.
 create index if not exists "specific_interest_areas_element_id_idx" on public."specific_interest_areas" ("element_id");
 create index if not exists "specific_interest_areas_scale_id_idx" on public."specific_interest_areas" ("scale_id");
 alter table public."specific_interest_areas" enable row level security;
+grant select on public."specific_interest_areas" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."specific_interest_areas";
 create policy "Anyone can read O*NET data" on public."specific_interest_areas" for select to anon, authenticated using (true);
 
@@ -489,6 +518,7 @@ create table if not exists public."specific_interest_areas_to_career_interest_ty
 );
 comment on table public."specific_interest_areas_to_career_interest_types" is 'O*NET 31.1: specific_interest_areas_to_career_interest_types.csv (53 rows)';
 alter table public."specific_interest_areas_to_career_interest_types" enable row level security;
+grant select on public."specific_interest_areas_to_career_interest_types" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."specific_interest_areas_to_career_interest_types";
 create policy "Anyone can read O*NET data" on public."specific_interest_areas_to_career_interest_types" for select to anon, authenticated using (true);
 
@@ -501,6 +531,7 @@ create table if not exists public."specific_interest_areas_to_knowledge" (
 );
 comment on table public."specific_interest_areas_to_knowledge" is 'O*NET 31.1: specific_interest_areas_to_knowledge.csv (34 rows)';
 alter table public."specific_interest_areas_to_knowledge" enable row level security;
+grant select on public."specific_interest_areas_to_knowledge" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."specific_interest_areas_to_knowledge";
 create policy "Anyone can read O*NET data" on public."specific_interest_areas_to_knowledge" for select to anon, authenticated using (true);
 
@@ -518,6 +549,7 @@ comment on table public."survey_booklet_locations" is 'O*NET 31.1: survey_bookle
 create index if not exists "survey_booklet_locations_element_id_idx" on public."survey_booklet_locations" ("element_id");
 create index if not exists "survey_booklet_locations_scale_id_idx" on public."survey_booklet_locations" ("scale_id");
 alter table public."survey_booklet_locations" enable row level security;
+grant select on public."survey_booklet_locations" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."survey_booklet_locations";
 create policy "Anyone can read O*NET data" on public."survey_booklet_locations" for select to anon, authenticated using (true);
 
@@ -532,6 +564,7 @@ create table if not exists public."task_categories" (
 comment on table public."task_categories" is 'O*NET 31.1: task_categories.csv (7 rows)';
 create index if not exists "task_categories_scale_id_idx" on public."task_categories" ("scale_id");
 alter table public."task_categories" enable row level security;
+grant select on public."task_categories" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."task_categories";
 create policy "Anyone can read O*NET data" on public."task_categories" for select to anon, authenticated using (true);
 
@@ -558,6 +591,7 @@ comment on table public."task_ratings" is 'O*NET 31.1: task_ratings.csv (165780 
 create index if not exists "task_ratings_onetsoc_code_idx" on public."task_ratings" ("onetsoc_code");
 create index if not exists "task_ratings_scale_id_idx" on public."task_ratings" ("scale_id");
 alter table public."task_ratings" enable row level security;
+grant select on public."task_ratings" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."task_ratings";
 create policy "Anyone can read O*NET data" on public."task_ratings" for select to anon, authenticated using (true);
 
@@ -575,6 +609,7 @@ create table if not exists public."task_statements" (
 comment on table public."task_statements" is 'O*NET 31.1: task_statements.csv (18838 rows)';
 create index if not exists "task_statements_onetsoc_code_idx" on public."task_statements" ("onetsoc_code");
 alter table public."task_statements" enable row level security;
+grant select on public."task_statements" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."task_statements";
 create policy "Anyone can read O*NET data" on public."task_statements" for select to anon, authenticated using (true);
 
@@ -592,6 +627,7 @@ create table if not exists public."tasks_to_dwas" (
 comment on table public."tasks_to_dwas" is 'O*NET 31.1: tasks_to_dwas.csv (24087 rows)';
 create index if not exists "tasks_to_dwas_onetsoc_code_idx" on public."tasks_to_dwas" ("onetsoc_code");
 alter table public."tasks_to_dwas" enable row level security;
+grant select on public."tasks_to_dwas" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."tasks_to_dwas";
 create policy "Anyone can read O*NET data" on public."tasks_to_dwas" for select to anon, authenticated using (true);
 
@@ -620,6 +656,7 @@ create index if not exists "training_and_experience_onetsoc_code_idx" on public.
 create index if not exists "training_and_experience_element_id_idx" on public."training_and_experience" ("element_id");
 create index if not exists "training_and_experience_scale_id_idx" on public."training_and_experience" ("scale_id");
 alter table public."training_and_experience" enable row level security;
+grant select on public."training_and_experience" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."training_and_experience";
 create policy "Anyone can read O*NET data" on public."training_and_experience" for select to anon, authenticated using (true);
 
@@ -638,6 +675,7 @@ comment on table public."training_and_experience_categories" is 'O*NET 31.1: tra
 create index if not exists "training_and_experience_categories_element_id_idx" on public."training_and_experience_categories" ("element_id");
 create index if not exists "training_and_experience_categories_scale_id_idx" on public."training_and_experience_categories" ("scale_id");
 alter table public."training_and_experience_categories" enable row level security;
+grant select on public."training_and_experience_categories" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."training_and_experience_categories";
 create policy "Anyone can read O*NET data" on public."training_and_experience_categories" for select to anon, authenticated using (true);
 
@@ -666,6 +704,7 @@ create index if not exists "transferable_skills_onetsoc_code_idx" on public."tra
 create index if not exists "transferable_skills_element_id_idx" on public."transferable_skills" ("element_id");
 create index if not exists "transferable_skills_scale_id_idx" on public."transferable_skills" ("scale_id");
 alter table public."transferable_skills" enable row level security;
+grant select on public."transferable_skills" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."transferable_skills";
 create policy "Anyone can read O*NET data" on public."transferable_skills" for select to anon, authenticated using (true);
 
@@ -678,6 +717,7 @@ create table if not exists public."transferable_skills_to_work_activities" (
 );
 comment on table public."transferable_skills_to_work_activities" is 'O*NET 31.1: transferable_skills_to_work_activities.csv (122 rows)';
 alter table public."transferable_skills_to_work_activities" enable row level security;
+grant select on public."transferable_skills_to_work_activities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."transferable_skills_to_work_activities";
 create policy "Anyone can read O*NET data" on public."transferable_skills_to_work_activities" for select to anon, authenticated using (true);
 
@@ -690,6 +730,7 @@ create table if not exists public."transferable_skills_to_work_context" (
 );
 comment on table public."transferable_skills_to_work_context" is 'O*NET 31.1: transferable_skills_to_work_context.csv (57 rows)';
 alter table public."transferable_skills_to_work_context" enable row level security;
+grant select on public."transferable_skills_to_work_context" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."transferable_skills_to_work_context";
 create policy "Anyone can read O*NET data" on public."transferable_skills_to_work_context" for select to anon, authenticated using (true);
 
@@ -718,6 +759,7 @@ create index if not exists "work_activities_onetsoc_code_idx" on public."work_ac
 create index if not exists "work_activities_element_id_idx" on public."work_activities" ("element_id");
 create index if not exists "work_activities_scale_id_idx" on public."work_activities" ("scale_id");
 alter table public."work_activities" enable row level security;
+grant select on public."work_activities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."work_activities";
 create policy "Anyone can read O*NET data" on public."work_activities" for select to anon, authenticated using (true);
 
@@ -747,6 +789,7 @@ create index if not exists "work_context_onetsoc_code_idx" on public."work_conte
 create index if not exists "work_context_element_id_idx" on public."work_context" ("element_id");
 create index if not exists "work_context_scale_id_idx" on public."work_context" ("scale_id");
 alter table public."work_context" enable row level security;
+grant select on public."work_context" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."work_context";
 create policy "Anyone can read O*NET data" on public."work_context" for select to anon, authenticated using (true);
 
@@ -765,6 +808,7 @@ comment on table public."work_context_categories" is 'O*NET 31.1: work_context_c
 create index if not exists "work_context_categories_element_id_idx" on public."work_context_categories" ("element_id");
 create index if not exists "work_context_categories_scale_id_idx" on public."work_context_categories" ("scale_id");
 alter table public."work_context_categories" enable row level security;
+grant select on public."work_context_categories" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."work_context_categories";
 create policy "Anyone can read O*NET data" on public."work_context_categories" for select to anon, authenticated using (true);
 
@@ -787,6 +831,7 @@ create index if not exists "work_styles_onetsoc_code_idx" on public."work_styles
 create index if not exists "work_styles_element_id_idx" on public."work_styles" ("element_id");
 create index if not exists "work_styles_scale_id_idx" on public."work_styles" ("scale_id");
 alter table public."work_styles" enable row level security;
+grant select on public."work_styles" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."work_styles";
 create policy "Anyone can read O*NET data" on public."work_styles" for select to anon, authenticated using (true);
 
@@ -799,6 +844,7 @@ create table if not exists public."work_styles_to_work_activities" (
 );
 comment on table public."work_styles_to_work_activities" is 'O*NET 31.1: work_styles_to_work_activities.csv (303 rows)';
 alter table public."work_styles_to_work_activities" enable row level security;
+grant select on public."work_styles_to_work_activities" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."work_styles_to_work_activities";
 create policy "Anyone can read O*NET data" on public."work_styles_to_work_activities" for select to anon, authenticated using (true);
 
@@ -811,6 +857,7 @@ create table if not exists public."work_styles_to_work_context" (
 );
 comment on table public."work_styles_to_work_context" is 'O*NET 31.1: work_styles_to_work_context.csv (266 rows)';
 alter table public."work_styles_to_work_context" enable row level security;
+grant select on public."work_styles_to_work_context" to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public."work_styles_to_work_context";
 create policy "Anyone can read O*NET data" on public."work_styles_to_work_context" for select to anon, authenticated using (true);
 
@@ -831,6 +878,7 @@ create table if not exists public.career_search (
 comment on table public.career_search is 'Built from O*NET tables by scripts/import-onet.mjs, for full-text search';
 create index if not exists "career_search_document_idx" on public.career_search using gin ("document");
 alter table public.career_search enable row level security;
+grant select on public.career_search to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public.career_search;
 create policy "Anyone can read O*NET data" on public.career_search for select to anon, authenticated using (true);
 

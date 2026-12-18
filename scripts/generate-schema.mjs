@@ -110,6 +110,7 @@ async function main() {
     }
     sql.push(
       `alter table public.${q(p.table)} enable row level security;`,
+      `grant select on public.${q(p.table)} to anon, authenticated;`,
       `drop policy if exists "Anyone can read O*NET data" on public.${q(p.table)};`,
       `create policy "Anyone can read O*NET data" on public.${q(p.table)} for select to anon, authenticated using (true);`,
       ``,
@@ -139,6 +140,7 @@ create table if not exists public.career_search (
 comment on table public.career_search is 'Built from O*NET tables by scripts/import-onet.mjs, for full-text search';
 create index if not exists "career_search_document_idx" on public.career_search using gin ("document");
 alter table public.career_search enable row level security;
+grant select on public.career_search to anon, authenticated;
 drop policy if exists "Anyone can read O*NET data" on public.career_search;
 create policy "Anyone can read O*NET data" on public.career_search for select to anon, authenticated using (true);
 
