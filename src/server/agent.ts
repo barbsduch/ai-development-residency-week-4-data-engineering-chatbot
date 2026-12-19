@@ -7,7 +7,20 @@ export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type Source = { code: string; title: string };
 export type AgentEvent = { type: "status"; text: string };
 
-const MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b";
+// Free OpenRouter models (no credits needed), tried in this order. OpenRouter moves to the
+// next one by itself when a model is busy, rate-limited or down.
+// OPENROUTER_MODEL can replace the list: one model name, or several separated by commas.
+const DEFAULT_MODELS = [
+  "google/gemma-4-31b-it:free",
+  "z-ai/glm-5.3:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "google/gemma-4-26b-a4b-it:free",
+];
+const MODELS = (process.env.OPENROUTER_MODEL || "")
+  .split(",")
+  .map((m) => m.trim())
+  .filter(Boolean);
+const MODEL_LIST = MODELS.length ? MODELS : DEFAULT_MODELS;
 const MAX_TOOL_ROUNDS = 6;
 const CODE_RE = /\b\d{2}-\d{4}\.\d{2}\b/g;
 
@@ -165,24 +178,31 @@ async function runTool(call: ToolCall, sources: Map<string, string>, emit: (e: A
 async function callModel(messages: ApiMessage[], withTools: boolean) {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) throw new Error("OPENROUTER_API_KEY is missing.");
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-      "X-Title": "Career Coach (O*NET)",
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      messages,
-      ...(withTools ? { tools: TOOLS } : {}),
-      temperature: 0.2,
-      max_tokens: 1400,
-    }),
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`OpenRouter error ${res.status}: ${text.slice(0, 300)}`);
+  // OpenRouter accepts at most 3 models per request, so the list is sent in groups of 3.
+  // If every model in a group is busy or down, the next group is tried.
+  let res: Response | undefined;
+  for (let i = 0; i < MODEL_LIST.length; i += 3) {
+    res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://career-coaching-chatbot-six.vercel.app",
+        "X-Title": "Career Coach (O*NET)",
+      },
+      body: JSON.stringify({
+        models: MODEL_LIST.slice(i, i + 3),
+        messages,
+        ...(withTools ? { tools: TOOLS } : {}),
+        temperature: 0.2,
+        max_tokens: 1400,
+      }),
+    });
+    if (res.ok || ![404, 408, 429, 500, 502, 503, 504].includes(res.status)) break;
+  }
+  if (!res || !res.ok) {
+    const text = res ? await res.text() : "no response";
+    throw new Error(`OpenRouter error ${res?.status}: ${text.slice(0, 300)}`);
   }
   const json = await res.json();
   const message = json.choices?.[0]?.message;

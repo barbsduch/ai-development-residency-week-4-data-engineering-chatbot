@@ -284,3 +284,11 @@ Plain facts about each step, in order. Newest at the bottom.
 - **How it works** — The loading screen fades after the chat mounts, using the selected theme. Reduced motion skips the animation.
 - **New words** — Mounting means React has placed a component on the page.
 - **Where it lives** — WelcomeLoader.tsx and WelcomeLoader.module.css in src/components.
+
+## Free AI model
+
+- **What** — Pip now uses 4 free OpenRouter models, tried in order: `google/gemma-4-31b-it:free`, `z-ai/glm-5.3:free`, `nvidia/nemotron-3.5-super-vl:free`, `google/gemma-4-26b-a4b-it:free` (Barbara's choice).
+- **Why** — The paid model (`openai/gpt-oss-120b`) cost about $0.0004 per call and the OpenRouter balance went below zero. Its free version is no longer offered.
+- **How it works** — OpenRouter accepts at most 3 models per request, so Pip sends the first 3; OpenRouter moves down that list by itself when a model is busy. If all 3 fail, Pip tries the 4th. Free models allow 20 requests a minute and 50 a day (1,000 a day after buying $10 of credits). One question uses about 2 to 7 requests. The app now sends its web address, so OpenRouter Logs show "Career Coach (O*NET)" instead of "Unknown".
+- **New words** — A rate limit is a cap on how many requests are allowed in a time window. A fallback is the next option used when the first one fails.
+- **Where it lives** — src/server/agent.ts. The `OPENROUTER_MODEL` setting can replace the list (names separated by commas).
