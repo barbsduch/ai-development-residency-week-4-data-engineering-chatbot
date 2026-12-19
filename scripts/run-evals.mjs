@@ -5,7 +5,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const base = process.argv[2] || "http://localhost:3000";
-const cases = JSON.parse(readFileSync("evals/cases.json", "utf8"));
+// Optional: EVAL_ONLY=id1,id2 runs only those cases (saves free-model requests).
+const only = (process.env.EVAL_ONLY || "").split(",").filter(Boolean);
+const cases = JSON.parse(readFileSync("evals/cases.json", "utf8")).filter((c) => !only.length || only.includes(c.id));
 // Every O*NET code in the data, to catch invented codes in any answer.
 const REAL_CODES = new Set(
   readFileSync("data/db_31_1_csv/occupation_data.csv", "utf8").match(/^\d{2}-\d{4}\.\d{2}/gm) ?? [],
