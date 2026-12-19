@@ -7,7 +7,10 @@ export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type Source = { code: string; title: string };
 export type AgentEvent = { type: "status"; text: string };
 
-const MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b";
+// Free OpenRouter models (no credits needed). The second one is a backup that OpenRouter
+// tries automatically when the first is busy or rate-limited.
+const MODEL = process.env.OPENROUTER_MODEL || "nvidia/nemotron-3-ultra-550b-a55b:free";
+const FALLBACK_MODEL = "nvidia/nemotron-3.5-super-vl:free";
 const MAX_TOOL_ROUNDS = 6;
 const CODE_RE = /\b\d{2}-\d{4}\.\d{2}\b/g;
 
@@ -170,10 +173,11 @@ async function callModel(messages: ApiMessage[], withTools: boolean) {
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
+      "HTTP-Referer": "https://career-coaching-chatbot-six.vercel.app",
       "X-Title": "Career Coach (O*NET)",
     },
     body: JSON.stringify({
-      model: MODEL,
+      models: MODEL === FALLBACK_MODEL ? [MODEL] : [MODEL, FALLBACK_MODEL],
       messages,
       ...(withTools ? { tools: TOOLS } : {}),
       temperature: 0.2,

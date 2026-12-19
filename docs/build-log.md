@@ -284,3 +284,11 @@ Plain facts about each step, in order. Newest at the bottom.
 - **How it works** — The loading screen fades after the chat mounts, using the selected theme. Reduced motion skips the animation.
 - **New words** — Mounting means React has placed a component on the page.
 - **Where it lives** — WelcomeLoader.tsx and WelcomeLoader.module.css in src/components.
+
+## Free AI model
+
+- **What** — Pip now uses free OpenRouter models: `nvidia/nemotron-3-ultra-550b-a55b:free`, with `nvidia/nemotron-3.5-super-vl:free` as a backup.
+- **Why** — The paid model (`openai/gpt-oss-120b`) cost about $0.0004 per call and the OpenRouter balance went below zero. Its free version is no longer offered.
+- **How it works** — OpenRouter tries the first model and moves to the backup when it is busy. Both can use Pip's 4 tools. Free models allow 20 requests a minute and 50 a day (1,000 a day after buying $10 of credits). One question uses about 2 to 7 requests. The app now sends its web address, so OpenRouter Logs show "Career Coach (O*NET)" instead of "Unknown".
+- **New words** — A rate limit is a cap on how many requests are allowed in a time window.
+- **Where it lives** — src/server/agent.ts and the `OPENROUTER_MODEL` setting in Vercel.
